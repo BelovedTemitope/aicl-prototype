@@ -11,7 +11,7 @@ const WAI = 'M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.
 export function Bubble({ expo }) {
   const path = usePathname(), last = path.split('/').filter(Boolean).pop();
   const msg = expo ? 'Hi Avail, I have a question about the Education Expo 2027.' : path.includes('/countries/') && last !== 'countries' ? `Hi Avail, I'm looking at ${last === 'uk' || last === 'usa' ? last.toUpperCase() : last}. Can you help me?` : 'Hi Avail, I want to study abroad.';
-  return <a className={'bubble' + (expo ? ' up' : '')} href={wa(msg, expo ? WA_EXPO : WA)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" onClick={() => track('click_whatsapp', { from: 'bubble' })}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={WAI} fill="currentColor" /></svg><span>Chat with us</span></a>;
+  return <a className={'bubble' + (expo ? ' up' : '')} href={wa(msg, expo ? WA_EXPO : WA)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" onClick={() => track('click_whatsapp', { from: 'bubble' })}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={WAI} fill="currentColor" /></svg><span>Chat with us on WhatsApp</span></a>;
 }
 // The free guide: a luggage tag that swings in once a visitor is reading. Never covers the page, never asks for details first.
 export function GuideTag() {
@@ -23,7 +23,7 @@ export function GuideTag() {
   const [dead, setDead] = useState(false);
   return <AnimatePresence>{on && !dead && <motion.aside className={'ltag' + (open ? ' open' : '')} initial={{ x: -260, rotate: -14 }} animate={{ x: 0, rotate: 0 }} exit={{ x: -340 }} transition={{ type: 'spring', stiffness: 120, damping: 11 }} aria-label="Free document checklist">
     <button className="tagx" aria-label="Hide the free guide" onClick={() => { close(); setDead(true); }}>×</button>
-    {open ? <><b>What are you going for?</b><div>{[["Bachelor's", 'bachelors'], ["Master's", 'masters'], ['PhD', 'phd']].map(([t, k]) => <Link key={k} href={`/document-checklist/?l=${k}`}>{t}</Link>)}</div><small>Opens straight away. No sign-up.</small></> : <button className="tagb" onClick={() => { setOpen(true); track('guide_open', {}); }}><small>Free guide</small><b>Document checklist</b></button>}
+    {open ? <><b>Select your study level</b><div>{[["Bachelor's", 'bachelors'], ["Master's", 'masters'], ['PhD', 'phd']].map(([t, k]) => <Link key={k} href={`/document-checklist/?l=${k}`}>{t}</Link>)}</div><small>Free. No sign-up required.</small></> : <button className="tagb" onClick={() => { setOpen(true); track('guide_open', {}); }}><small>Free guide</small><b>Document checklist</b></button>}
   </motion.aside>}</AnimatePresence>;
 }
 
@@ -55,7 +55,7 @@ export function DanfoRoad() {
 export function AskCard({ qs, msg, n }) {
   const [k, setK] = useState(0), [c, setC] = useState(0); const still = useReducedMotion(); const q = qs[k];
   useEffect(() => { if (still) { setC(99); return; } const t = setTimeout(() => { if (c < q.length + 34) setC(c + 1); else { setC(0); setK((k + 1) % qs.length); } }, 62); return () => clearTimeout(t); }, [c, k, still]);
-  return <div className="askc"><div className="chat" aria-hidden="true"><p className="me">{q.slice(0, c)}<i /></p><p className={'us' + (c > q.length + 4 ? ' on' : '')}><u /><u /><u /></p></div><WaLink msg={msg} n={n} from="faq">Ask yours on WhatsApp</WaLink></div>;
+  return <div className="askc"><div className="chat" aria-hidden="true"><p className="me">{q.slice(0, c)}<i /></p><p className={'us' + (c > q.length + 4 ? ' on' : '')}><u /><u /><u /></p></div><WaLink msg={msg} n={n} from="faq">Ask on WhatsApp</WaLink></div>;
 }
 export function SchoolBoard({ schools, name }) {
   const [q, setQ] = useState(''); const hit = schools.filter((s) => s.toLowerCase().includes(q.trim().toLowerCase()));
