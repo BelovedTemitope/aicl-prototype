@@ -44,5 +44,5 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 - Services are grouped Study, Work, Relocate in `lib/services.js`, matching the new logo. Each entry builds its own page. Work and Relocate text is general guidance: management to confirm scope, fees and countries.
 - Wording rule: we prepare and guide. No promise of a visa, no mention of finding jobs. The embassy decides.
 - `/contact-us/?for=visa` switches the form to a visa consultation.
-- The USA was removed from the whole site at Temitope's request. New logo in `public/img/logo.svg` (header, no tagline) and `logo-full.svg`.
+- The USA was removed from the whole site at Temitope's request. New logo in `public/img/logo-full.svg`..
 - At launch, redirect `/countries/usa/`, `/services/pastoral-care/` and `/services/family-and-visit-visas/` if they were ever live.

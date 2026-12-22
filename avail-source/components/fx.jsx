@@ -41,7 +41,7 @@ export function Header() {
   return (
     <header className={'top' + (solid || open ? ' solid' : '')}>
       <div className="wrap bar">
-        <Link href="/" aria-label="Avail International Consult, home"><img src={asset('/img/logo.svg')} width="124" height="58" alt="Avail International Consult" /></Link>
+        <Link href="/" aria-label="Avail International Consult, home"><img src={asset('/img/logo-full.svg')} width="152" height="71" alt="Avail International Consult" /></Link>
         <nav className="links" aria-label="Main">{NAV.map(([t, h]) => [<Link key={h} href={h} aria-current={path === h ? 'page' : undefined}>{t}</Link>, h === '/exams/' && <ToolsMenu key="tools" path={path} />])}</nav>
         <div className="cta"><WaLink className="btn sm wa" msg={`Hi Avail, I want to study abroad.${topic}`} from="header">WhatsApp</WaLink><Link className="btn sm" href="/contact-us/">Book free<span>&nbsp;consultation</span></Link></div>
         <button className="burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /></button>
