@@ -1,8 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { QUAL, DEST, routes } from '@/lib/checker';
+import { Stamp } from './art';
 import { COSTS, naira, asOf } from '@/lib/costs';
 import { wa, WA_EXPO, track } from '@/lib/site';
 
@@ -10,6 +11,7 @@ const Barcode = () => <svg className="barcode" viewBox="0 0 120 40" preserveAspe
 
 export function Checker({ dest = 'UK', full = false }) {
   const [q, setQ] = useState('HND'), [g, setG] = useState(1), [d, setD] = useState(dest), [show, setShow] = useState(false);
+  useEffect(() => { const v = new URLSearchParams(location.search).get('q'); if (full && QUAL[v]) { setQ(v); setG(0); } }, []);
   const list = routes(q, g), place = d === 'Not sure yet' ? 'abroad' : `in ${['UK', 'USA'].includes(d) ? 'the ' + d : d}`;
   const msg = `Hi Avail, I have${/^[AH]/.test(q) ? " an" : /^(B|M)/.test(q) ? " a" : ""} ${q} (${QUAL[q][g]}) and I want to study ${place}. The checker suggested: ${list.map((r) => r[0]).join(' or ')}. Can you help me?`;
   const Field = ({ label, id, value, set, opts }) => full
@@ -40,8 +42,9 @@ export function Checker({ dest = 'UK', full = false }) {
 }
 
 export function CostTool({ start = 'UK' }) {
-  const [c, setC] = useState(start), x = COSTS[c]; const [tu, setTu] = useState(x.tuition), [lv, setLv] = useState(0), [rate, setRate] = useState(x.rate);
+  const [c, setC] = useState(start), x = COSTS[c]; const [tu, setTu] = useState(x.tuition), [lv, setLv] = useState(0), [rate, setRate] = useState(x.rate), [show, setShow] = useState(false);
   const pick = (k) => { setC(k); setTu(COSTS[k].tuition); setLv(0); setRate(COSTS[k].rate); track('calculator_start', { tool: 'cost', country: k }); };
+  useEffect(() => { const v = new URLSearchParams(location.search).get('c'); if (COSTS[v] && v !== c) pick(v); }, []);
   const r = Number(rate) || 0, live = x.living[lv][1], rows = [['Tuition, first year', tu], ['Living costs to show', live], ['Application fees', x.fees]], total = tu + live + x.fees;
   return (
     <div className="cost">
@@ -53,12 +56,12 @@ export function CostTool({ start = 'UK' }) {
         <label htmlFor="rate" className="rate"><span>Naira for {x.sym}1</span><input id="rate" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value.replace(/[^\d.]/g, ''))} /></label>
         <p className="hint">Starting rate: {x.rateNote}. Change it to the rate you see today.</p>
       </div>
-      <div className="costout">
+      {!show ? <div className="costout wait"><h3>Your first year, broken down</h3><p>Set your tuition and today's rate, then see tuition, living costs and fees side by side.</p><ul><li>Spread over instalments at many schools</li><li>Lower outside the big cities</li><li>Checked with you by a counsellor, free</li></ul><button className="btn" onClick={() => { setShow(true); track('calculator_complete', { tool: 'cost', country: c }); }}>Show my budget</button></div> : <div className="costout">
         <p>Plan for about</p><motion.strong key={naira(total * r)} initial={{ opacity: 0.4, y: 8 }} animate={{ opacity: 1, y: 0 }}>{naira(total * r)}</motion.strong><p>{x.sym}{total.toLocaleString()} for the first year</p>
         <div className="bars">{rows.map(([t, v]) => <div key={t}><span>{t}<b>{naira(v * r)}</b></span><i><motion.u animate={{ width: Math.max(1, (v / total) * 100) + '%' }} transition={{ duration: 0.5 }} /></i></div>)}</div>
         <small>{x.livingNote}. {x.feesNote} Flights, housing deposit and tests are extra. Figures checked {asOf}. Source: <a href={x.source[1]} target="_blank" rel="noopener">{x.source[0]}</a>.</small>
         <a className="btn" href={wa(`Hi Avail, I'm planning for ${c}. The cost tool showed about ${naira(total * r)} for the first year. Can you give me an exact breakdown?`)} target="_blank" rel="noopener" onClick={() => track('click_whatsapp', { from: 'cost_tool' })}>Get my exact breakdown</a>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -86,4 +89,9 @@ export function LeadForm({ kind = 'consult' }) {
       <small>We use your details only to reply to you. <Link href="/privacy-policy/">Privacy policy</Link></small>
     </form>
   );
+}
+
+// Home page introduction to the free tools. No naira figure here on purpose.
+export function ToolCards() {
+  return <div className="tcards">{[['/eligibility/', 'Eligibility checker', 'Can I go?', 'Enter your result and see your likely routes in under a minute.', 'Check my chances', 'cap', 'READY'], ['/study-cost/', 'Cost planner', 'What will it take?', 'Pick a country and plan tuition and living costs in naira.', 'Plan my budget', 'coin', 'BUDGET'], ['/document-checklist/', 'Document checklist', 'What do I need?', 'Tick off your documents and see what is still missing.', 'Open the checklist', 'doc', 'PAPERS']].map(([h, k, q, t, c, ic, w], i) => <Link key={h} href={h} className={'tc t' + i} data-r style={{ '--d': i * 0.1 + 's' }}><Stamp icon={ic} word={w} i={i} /><small>{k}</small><h3>{q}</h3><p>{t}</p><span className="arrow">{c}</span></Link>)}</div>;
 }

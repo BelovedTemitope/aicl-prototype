@@ -3,7 +3,7 @@ const t = (s) => s.split('; ');
 export const COUNTRIES = [
   { slug: 'uk', name: 'the UK', short: 'UK', full: 'United Kingdom', img: 'uk', city: 'London', kw: 'Study in the UK', title: "Study in the UK from Nigeria | Masters, Bachelor's & Student Visa Help",
     desc: "Study in the UK from Nigeria with a Lagos agency. Masters in the UK, HND top-up and foundation routes, costs in naira and student visa help. Free consultation.",
-    intro: "Most master's degrees in the UK take one year, and there are routes for HND, second class lower and third class. We help you find a school that will take your result and a budget that works.",
+    intro: "Most master's degrees in the UK take one year, and bachelor's degrees take three. We help you find a university that suits your result, your career plan and your budget.",
     intakes: 'September and January', length: "1 year (master's), 3 years (bachelor's)",
     why: [["One-year master's", "You finish a master's in about a year, so you pay for less time abroad."], ['Many ways in', 'Foundation, top-up, pre-master’s and direct entry are all common.'], ['Graduate route', 'Eligible graduates can stay for a period to work. The rules change, so ask us for the current position.']],
     deep: [['Masters in the UK with your Nigerian result', "A second class lower is accepted by many UK universities. With a third class or an HND you still have options: some schools admit you directly, and others ask you to do a pre-master's or a top-up year first. The course you choose matters as much as the grade, so bring your transcript when you come."],

@@ -1,35 +1,34 @@
 import Link from 'next/link';
-import { HeroWindow, FlightSteps, WaLink } from '@/components/fx';
-import { Checker, CostTool } from '@/components/tools';
-import { Dest, Faq, Offices, Closing, Pic, Sample, Ld } from '@/components/ui';
+import { HeroWindow, FlightSteps, Services, WaLink } from '@/components/fx';
+import { NewsSlider } from '@/components/play';
+import { Voices, Stamp } from '@/components/art';
+import { ToolCards, LeadForm } from '@/components/tools';
+import { Dest, FaqBlock, Offices, Ld } from '@/components/ui';
 import { COUNTRIES } from '@/lib/countries';
-import { HOMEFAQ, STEPS } from '@/lib/copy';
-import { meta, faqLd, DOMAIN, PHONES } from '@/lib/site';
-export const metadata = meta({ title: 'Study Abroad Agency in Nigeria | Avail International Consult, Lagos', description: 'Study abroad agency in Lagos, Nigeria since 2011. Check your options with WAEC, HND, 2:2 or third class, see costs in naira and book a free consultation.', path: '/' });
-const names = ['University of Leicester', 'De Montfort University', 'University of East Anglia', 'Humber College', 'Middlesex University', 'University of Windsor', 'University of Bradford', 'GISMA', 'Dublin City University', 'BPP University', 'Vistula University', 'University of Tasmania', 'Swansea University', 'Seneca Polytechnic'];
+import { SERVICES } from '@/lib/services';
+import { EXPO, POSTS } from '@/lib/news';
+import { HOMEFAQ, STEPS, UNIS } from '@/lib/copy';
+import { meta, faqLd, DOMAIN, PHONES, asset } from '@/lib/site';
+export const metadata = meta({ title: 'Study Abroad Agency in Nigeria | Avail International Consult, Lagos', description: 'Study abroad agency in Lagos since 2011. University admission, student visas and test preparation for the UK, Canada, Germany and more. Free consultation.', path: '/' });
 export default function Home() {
   return <>
     <Ld data={{ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Avail International Consult Limited', alternateName: ['AICL', 'Avail'], url: DOMAIN, foundingDate: '2011', telephone: PHONES[0], areaServed: 'Nigeria', address: { '@type': 'PostalAddress', streetAddress: '5 Sadiku Street, Agidingbi', addressLocality: 'Ikeja', addressRegion: 'Lagos', addressCountry: 'NG' } }} />
     <Ld data={faqLd(HOMEFAQ)} />
     <section className="hero"><div className="wrap split"><div>
-      <h1 className="rise">Study abroad from Nigeria with the result you have.</h1>
-      <p className="lead rise d1">WAEC, HND, 2:2 or third class, there is usually a way in. We are a study abroad agency in Lagos, and we will tell you honestly which way is yours.</p>
-      <div className="row rise d2"><Link className="btn" href="/contact-us/">Book a free consultation</Link><WaLink className="arrow" msg="Hi Avail, I want to study abroad." from="hero">Ask on WhatsApp</WaLink></div>
-      <p className="proof rise d3"><span><b>4.7</b> on Google</span><span>Since <b>2011</b></span><span><b>1,135+</b> students placed</span></p>
-    </div><HeroWindow /></div>
-      <div className="wrap passwrap rise d3"><Checker /></div>
-      <div className="marq" aria-label="Some of the universities we process applications to"><div>{[...names, ...names].map((n, i) => <span key={i} aria-hidden={i >= names.length}>{n}</span>)}</div></div>
-    </section>
-    <section><div className="wrap"><div className="head" data-r><h2>What will it cost in naira?</h2><p>Put in the tuition on your offer, or a guess. The tool adds the living costs and fees each government publishes.</p></div><div data-r><CostTool /></div></div></section>
-    <section className="panel"><div className="wrap"><div className="head" data-r><h2>Your grade decides the route, not whether you can go.</h2></div>
-      <div className="stories">{[['graduate', "HND to master's", 'Through a top-up or pre-master’s year', 'Nigerian graduate in cap and gown on a UK campus'], ['student-snow', "Third class to master's", 'At a school that accepts your grade', 'Nigerian student on a snowy campus in Canada'], ['student-library', "WAEC to bachelor's", 'Starting with a foundation year', 'Nigerian student with books in a university library in Germany']].map(([n, h, t, a], i) => <article className="story" key={n} data-r style={{ '--d': i * 0.1 + 's' }}><Pic n={n} alt={a} /><Sample /><div><h3>{h}</h3><p>{t}</p></div></article>)}</div>
-      <div className="row"><Link className="arrow" href="/success-stories/">See student stories</Link></div></div></section>
-    <section><div className="wrap"><div className="head" data-r><h2>Where do you want to go?</h2></div><div className="dests">{COUNTRIES.slice(0, 4).map((c, i) => <Dest key={c.slug} c={c} i={i} />)}</div><div className="row"><Link className="arrow" href="/countries/">All study abroad destinations</Link></div></div></section>
-    <section className="band"><div className="wrap"><div className="head" data-r><h2>What happens after you message us</h2></div><FlightSteps steps={STEPS} /></div></section>
-    <section><div className="wrap split"><div className="team"><figure data-r><Pic n="counsellor-woman" alt="Avail study abroad counsellor in a purple polo shirt" /><Sample /></figure><figure data-r style={{ '--d': '.12s' }}><Pic n="counsellor-man" alt="Avail education consultant at his desk in Lagos" /><Sample /></figure></div>
-      <div data-r><h2>Sit with someone who knows the way.</h2><p className="lead">Meet a counsellor in Ikeja, in Alapere or on a video call. Bring your parents or your sponsor, because their questions matter too.</p><div className="row"><Link className="arrow" href="/study-abroad-agency-lagos/">Our Lagos offices</Link></div></div></div></section>
-    <section className="expo"><div className="wrap"><Pic n="fair" alt="Students and parents meeting universities at an education fair in Lagos" /><div data-r><h2>Meet the universities in person.</h2><p className="lead">Avail Education Expo 2027. Saturday 20 February, 10am to 4pm, Marriott Hotel, Ikeja GRA.</p><div className="row"><Link className="btn" href="/expo-2027/">Reserve a free spot</Link></div></div></div></section>
-    <section><div className="wrap faqs"><div data-r><h2>Quick answers</h2><div className="row"><Link className="arrow" href="/faq/">All questions</Link></div></div><Faq items={HOMEFAQ} /></div></section>
-    <Closing />
+      <h1 className="rise">Your journey to study abroad starts with Avail.</h1>
+      <p className="lead rise d1">We are a study abroad agency in Lagos. We get you into university, prepare your visa and support you after you land, in the UK, Canada, the USA, Germany and more.</p>
+      <div className="row rise d2"><Link className="btn" href="/contact-us/">Book a free consultation</Link><WaLink msg="Hi Avail, I want to study abroad." from="hero" /></div>
+      <ul className="does rise d3" aria-label="What we do">{[['University admission', '/services/university-admission/'], ['Student visa', '/services/student-visa/'], ['IELTS and tests', '/exams/'], ['Career guidance', '/services/career-guidance/']].map(([t, h]) => <li key={h}><Link href={h}>{t}</Link></li>)}</ul>
+    </div><HeroWindow /></div></section>
+    <section className="unis" aria-label="Universities"><div className="wrap trust"><p><b>Since 2011</b>placing Nigerian students</p><p><b>1,135+</b>students helped abroad</p><p><b>4.7 on Google</b>from 71 reviews in Ikeja</p><p><b>Best Performing Agent</b>Oxford International, 2023</p></div><div className="marq"><div>{[...UNIS, ...UNIS].map(([n, t], i) => <img key={i} src={asset(`/img/uni/${n}.webp`)} alt={i < UNIS.length ? t : ''} />)}</div></div></section>
+    <section id="what-we-do"><div className="wrap"><div className="head" data-r><h2>Everything from choosing a course to landing abroad</h2></div><Services items={SERVICES} /></div></section>
+    <section className="panel"><div className="wrap"><div className="head" data-r><h2>Where do you want to study?</h2></div><div className="dests">{COUNTRIES.slice(0, 4).map((c, i) => <Dest key={c.slug} c={c} i={i} />)}</div>
+      <div className="also" data-r>{COUNTRIES.slice(4).map((c) => <Link key={c.slug} href={`/countries/${c.slug}/`}>{c.short}</Link>)}<Link className="all" href="/countries/">See all destinations</Link></div></div></section>
+    <section id="stories"><div className="wrap"><div className="head" data-r><h2>Students who trusted us with their plans</h2></div><Voices link={<Link className="btn" href="/contact-us/">Start my own story</Link>} /></div></section>
+    <section className="band"><div className="wrap"><div className="head" data-r><h2>Four steps from Lagos to your first lecture</h2></div><FlightSteps steps={STEPS} /><div className="row bandcta"><Link className="btn" href="/contact-us/">Take the first step, free</Link></div></div></section>
+    <section><div className="wrap"><div className="head side" data-r><h2>What's new at Avail</h2><Link className="arrow" href="/news/">All news and guides</Link></div><NewsSlider items={[EXPO, ...POSTS]} /></div></section>
+    <FaqBlock panel title="Quick answers" items={HOMEFAQ} more />
+    <section id="check"><div className="wrap"><div className="head" data-r><h2>Check your chances and your budget in two minutes</h2></div><ToolCards /></div></section>
+    <section className="ask"><div className="wrap split"><div data-r><h2>Talk to a counsellor today</h2><p className="lead">Tell us where you want to go. A counsellor replies with your options, and the first consultation is free.</p><Offices /></div><div data-r style={{ '--d': '.1s' }}><LeadForm /></div></div></section>
   </>;
 }

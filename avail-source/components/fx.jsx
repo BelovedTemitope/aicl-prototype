@@ -23,9 +23,10 @@ export function Motion() {
   return null;
 }
 
-const NAV = [['Destinations', '/countries/'], ['Costs', '/study-cost/'], ['Stories', '/success-stories/'], ['Tests', '/exams/'], ['Expo 2027', '/expo-2027/'], ['About', '/about-avail-international-consult/']];
+const NAV = [['Services', '/services/'], ['Destinations', '/countries/'], ['Tests', '/exams/'], ['News', '/news/'], ['Expo 2027', '/expo-2027/'], ['About', '/about-avail-international-consult/']];
 export function Header() {
   const [open, setOpen] = useState(false); const [solid, setSolid] = useState(false); const path = usePathname();
+  const topic = path.includes('/countries/') && path !== '/countries/' ? ` I'm looking at ${path.split('/').filter(Boolean).pop()}.` : '';
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, 'change', (y) => setSolid(y > 24));
   useEffect(() => { setOpen(false); }, [path]);
@@ -35,12 +36,12 @@ export function Header() {
       <div className="wrap bar">
         <Link href="/" aria-label="Avail International Consult, home"><img src={asset('/img/logo-white.png')} width="156" height="42" alt="AICL Education, Avail International Consult Limited" /></Link>
         <nav className="links" aria-label="Main">{NAV.map(([t, h]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}>{t}</Link>)}</nav>
-        <Link className="btn sm" href="/contact-us/">Book a free consultation</Link>
+        <div className="cta"><WaLink className="btn sm wa" msg={`Hi Avail, I want to study abroad.${topic}`} from="header">WhatsApp</WaLink><Link className="btn sm" href="/contact-us/">Book free<span>&nbsp;consultation</span></Link></div>
         <button className="burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /></button>
       </div>
       <AnimatePresence>{open && (
         <motion.nav className="sheet" aria-label="Mobile" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
-          {[...NAV, ['Our Lagos offices', '/study-abroad-agency-lagos/'], ['Questions', '/faq/']].map(([t, h], i) => <motion.span key={h} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}><Link href={h}>{t}</Link></motion.span>)}
+          {[...NAV, ['Check my chances', '/eligibility/'], ['Plan my budget', '/study-cost/'], ['Our Lagos offices', '/study-abroad-agency-lagos/'], ['Questions', '/faq/']].map(([t, h], i) => <motion.span key={h} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}><Link href={h}>{t}</Link></motion.span>)}
           <Link className="btn" href="/contact-us/">Book a free consultation</Link>
         </motion.nav>)}</AnimatePresence>
     </header>
@@ -49,12 +50,6 @@ export function Header() {
 export function WaLink({ msg, n = WA, className = 'btn wa', children = 'Chat on WhatsApp', from = 'page' }) {
   return <a className={className} href={wa(msg, n)} target="_blank" rel="noopener" onClick={() => track('click_whatsapp', { from })}>{children}</a>;
 }
-export function MobileBar() {
-  const path = usePathname();
-  const topic = path.includes('/countries/') && path !== '/countries/' ? ` I'm looking at ${path.split('/').filter(Boolean).pop()}.` : '';
-  return <div className="mobar"><WaLink msg={`Hi Avail, I want to study abroad.${topic}`} from="mobile_bar">WhatsApp</WaLink><Link className="btn" href="/contact-us/">Book free</Link></div>;
-}
-
 const STOPS = [['uk', 'London'], ['canada', 'Toronto'], ['germany', 'Berlin'], ['usa', 'New York'], ['australia', 'Sydney']];
 export function HeroWindow() {
   const [i, setI] = useState(0); const ref = useRef(null); const still = useReducedMotion();
@@ -94,10 +89,15 @@ export function FlightSteps({ steps }) {
 }
 export function Countdown() {
   const [n, setN] = useState(null);
-  useEffect(() => { setN(Math.ceil((new Date('2027-02-20T10:00:00+01:00') - Date.now()) / 864e5)); }, []);
-  return n > 0 ? <span className="days"><b>{n}</b> {n === 1 ? 'day' : 'days'} to go</span> : null;
+  useEffect(() => { const f = () => setN(Math.max(0, new Date('2027-02-20T10:00:00+01:00') - Date.now())); f(); const t = setInterval(f, 1000); return () => clearInterval(t); }, []);
+  if (!n) return <div className="flip" />;
+  const v = [[Math.floor(n / 864e5), 'days'], [Math.floor(n / 36e5) % 24, 'hours'], [Math.floor(n / 6e4) % 60, 'minutes'], [Math.floor(n / 1e3) % 60, 'seconds']];
+  return <div className="flip" role="timer" aria-label={`${v[0][0]} days to go`}>{v.map(([x, t]) => <span key={t} aria-hidden="true"><b key={x}>{String(x).padStart(2, '0')}</b><small>{t}</small></span>)}</div>;
 }
-export function Filter({ tags, children }) {
-  const [on, setOn] = useState('All');
-  return <><div className="pills" role="group" aria-label="Filter by starting result">{['All', ...tags].map((t) => <button key={t} aria-pressed={on === t} onClick={() => setOn(t)}>{t}</button>)}</div><div className="stories">{children.filter((c) => on === 'All' || c.props.tag === on)}</div></>;
+export function Services({ items }) {
+  const [on, setOn] = useState(0);
+  return <div className="svc">
+    <div className="svcpic" aria-hidden="true">{items.map((x, i) => <img key={x.slug} src={asset(`/img/${x.img}.webp`)} alt="" loading="lazy" data-n={x.img} className={i === on ? 'on' : ''} />)}<em className="sample">Sample photo</em></div>
+    <ul>{items.map((x, i) => <li key={x.slug} data-r style={{ '--d': i * 0.05 + 's' }}><Link href={x.href} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} className={i === on ? 'on' : ''}><span><b>{x.name}</b><small>{x.line}</small></span><i>Learn more</i></Link></li>)}</ul>
+  </div>;
 }

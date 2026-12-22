@@ -33,3 +33,9 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 | `/exams/ielts/` | IELTS registration in Lagos, IELTS exam fee |
 | `/eligibility/` | study abroad with HND, third class |
 | `/study-cost/` | cost of studying in UK in naira |
+
+## Added 22 Dec 2026 (second round)
+- `components/art.jsx` stamps, route map, checklist card, testimonials. `components/play.jsx` WhatsApp bubble, guide tag, tearing ticket, danfo road, sticker suitcase, news slider, school board, document checklist.
+- `lib/services.js` one page per service. `lib/news.js` news and guides (placeholder bodies and photos).
+- `/success-stories/` now forwards to the testimonials on the home page.
+- The home page shows no naira totals on purpose. The cost tool shows a total only after "Show my budget".

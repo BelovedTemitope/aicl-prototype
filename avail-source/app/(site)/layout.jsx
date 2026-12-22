@@ -1,3 +1,4 @@
-import { Header, MobileBar } from '@/components/fx';
+import { Header } from '@/components/fx';
 import { Footer } from '@/components/ui';
-export default ({ children }) => <><Header /><main>{children}</main><Footer /><MobileBar /></>;
+import { Bubble, GuideTag } from '@/components/play';
+export default ({ children }) => <><Header /><main>{children}</main><Footer /><GuideTag /><Bubble /></>;
