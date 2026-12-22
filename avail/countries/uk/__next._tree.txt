@@ -1,4 +1,4 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/3v_55wn6t83di.css","style"]
+:HL["/aicl-prototype/avail/_next/static/chunks/17qo5-ur4_ow7.css","style"]
 :HC["/",""]
 :HL["/aicl-prototype/avail/img/logo-full.svg","image"]
 :HL["/aicl-prototype/avail/img/uk.webp","image"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"uk","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"countries","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"rY2PDYWqDnrFX_uhn8pvN","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"wgwEw0SY_m81MT7Z_SLXK","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
