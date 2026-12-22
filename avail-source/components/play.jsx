@@ -10,7 +10,7 @@ import { Stamp } from './art';
 const WAI = 'M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.800-1.400.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.700 2.300.800 3.200.600.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.1-.3-.2-.5-.3z';
 export function Bubble({ expo }) {
   const path = usePathname(), last = path.split('/').filter(Boolean).pop();
-  const msg = expo ? 'Hi Avail, I have a question about the Education Expo 2027.' : path.includes('/countries/') && last !== 'countries' ? `Hi Avail, I'm looking at ${last === 'uk' || last === 'usa' ? last.toUpperCase() : last}. Can you help me?` : 'Hi Avail, I want to study abroad.';
+  const msg = expo ? 'Hi Avail, I have a question about the Education Expo 2027.' : path.includes('/countries/') && last !== 'countries' ? `Hi Avail, I'm looking at ${last === 'uk' ? 'UK' : last}. Can you help me?` : 'Hi Avail, I want to study abroad.';
   return <a className={'bubble' + (expo ? ' up' : '')} href={wa(msg, expo ? WA_EXPO : WA)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" onClick={() => track('click_whatsapp', { from: 'bubble' })}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={WAI} fill="currentColor" /></svg><span>Chat with us on WhatsApp</span></a>;
 }
 // The free guide: a luggage tag that swings in once a visitor is reading. Never covers the page, never asks for details first.

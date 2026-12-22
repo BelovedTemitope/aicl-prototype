@@ -7,7 +7,7 @@ export const QUAL = {
   "Bachelor's degree": ['First class', 'Second class upper (2:1)', 'Second class lower (2:2)', 'Third class or pass'],
   "Master's degree": ['Distinction or merit', 'Pass'],
 };
-export const DEST = ['UK', 'Canada', 'Germany', 'USA', 'Ireland', 'Australia', 'Malaysia', 'Poland', 'Turkey', 'Cyprus', 'Dubai', 'Not sure yet'];
+export const DEST = ['UK', 'Canada', 'Germany', 'Ireland', 'Australia', 'Malaysia', 'Poland', 'Turkey', 'Cyprus', 'Dubai', 'Not sure yet'];
 const R = {
   'WAEC / NECO|0': [["Foundation year, then a bachelor's degree", 'The usual route when you go straight from WAEC or NECO.'], ['International Year One', 'Offered by some universities if your grades are strong.']],
   'WAEC / NECO|1': [['Foundation or pathway programme', 'Some will consider you after a counsellor reviews your result.'], ['Resit one or two subjects', 'A better WAEC or NECO result opens more schools.']],

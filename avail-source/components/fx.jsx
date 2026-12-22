@@ -24,6 +24,13 @@ export function Motion() {
 }
 
 const NAV = [['Services', '/services/'], ['Destinations', '/countries/'], ['Tests', '/exams/'], ['News', '/news/'], ['Expo 2027', '/expo-2027/'], ['About', '/about-avail-international-consult/']];
+const TOOLS = [['Eligibility checker', '/eligibility/', 'See your likely study routes'], ['Study cost estimator', '/study-cost/', 'Plan tuition and living costs'], ['Document checklist', '/document-checklist/', 'Track what you still need']];
+function ToolsMenu({ path }) {
+  const [on, setOn] = useState(false); const box = useRef(null);
+  useEffect(() => { setOn(false); }, [path]);
+  return <div className={'tmenu' + (on ? ' on' : '')} ref={box} onMouseEnter={() => setOn(true)} onMouseLeave={() => setOn(false)} onBlur={(e) => { if (!box.current.contains(e.relatedTarget)) setOn(false); }} onKeyDown={(e) => { if (e.key === 'Escape') { setOn(false); box.current.querySelector('button').focus(); } }}>
+    <button type="button" aria-expanded={on} aria-current={TOOLS.some((t) => t[1] === path) ? 'page' : undefined} onClick={(e) => setOn(e.detail ? true : !on)}>Tools</button><div>{TOOLS.map(([t, h, s]) => <Link key={h} href={h}><b>{t}</b><small>{s}</small></Link>)}</div></div>;
+}
 export function Header() {
   const [open, setOpen] = useState(false); const [solid, setSolid] = useState(false); const path = usePathname();
   const topic = path.includes('/countries/') && path !== '/countries/' ? ` I'm looking at ${path.split('/').filter(Boolean).pop()}.` : '';
@@ -34,14 +41,14 @@ export function Header() {
   return (
     <header className={'top' + (solid || open ? ' solid' : '')}>
       <div className="wrap bar">
-        <Link href="/" aria-label="Avail International Consult, home"><img src={asset('/img/logo-white.png')} width="156" height="42" alt="AICL Education, Avail International Consult Limited" /></Link>
-        <nav className="links" aria-label="Main">{NAV.map(([t, h]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}>{t}</Link>)}</nav>
+        <Link href="/" aria-label="Avail International Consult, home"><img src={asset('/img/logo.svg')} width="124" height="58" alt="Avail International Consult" /></Link>
+        <nav className="links" aria-label="Main">{NAV.map(([t, h]) => [<Link key={h} href={h} aria-current={path === h ? 'page' : undefined}>{t}</Link>, h === '/exams/' && <ToolsMenu key="tools" path={path} />])}</nav>
         <div className="cta"><WaLink className="btn sm wa" msg={`Hi Avail, I want to study abroad.${topic}`} from="header">WhatsApp</WaLink><Link className="btn sm" href="/contact-us/">Book free<span>&nbsp;consultation</span></Link></div>
         <button className="burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /></button>
       </div>
       <AnimatePresence>{open && (
         <motion.nav className="sheet" aria-label="Mobile" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
-          {[...NAV, ['Check my chances', '/eligibility/'], ['Plan my budget', '/study-cost/'], ['Our Lagos offices', '/study-abroad-agency-lagos/'], ['Questions', '/faq/']].map(([t, h], i) => <motion.span key={h} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}><Link href={h}>{t}</Link></motion.span>)}
+          {[...NAV, ...TOOLS, ['Our Lagos offices', '/study-abroad-agency-lagos/'], ['Questions', '/faq/']].map(([t, h], i) => <motion.span key={h} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}><Link href={h}>{t}</Link></motion.span>)}
           <Link className="btn" href="/contact-us/">Book a free consultation</Link>
         </motion.nav>)}</AnimatePresence>
     </header>
@@ -50,7 +57,7 @@ export function Header() {
 export function WaLink({ msg, n = WA, className = 'btn wa', children = 'Chat on WhatsApp', from = 'page' }) {
   return <a className={className} href={wa(msg, n)} target="_blank" rel="noopener" onClick={() => track('click_whatsapp', { from })}>{children}</a>;
 }
-const STOPS = [['uk', 'London'], ['canada', 'Toronto'], ['germany', 'Berlin'], ['usa', 'New York'], ['australia', 'Sydney']];
+const STOPS = [['uk', 'London'], ['canada', 'Toronto'], ['germany', 'Berlin'], ['ireland', 'Dublin'], ['australia', 'Sydney']];
 export function HeroWindow() {
   const [i, setI] = useState(0); const ref = useRef(null); const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -94,10 +101,16 @@ export function Countdown() {
   const v = [[Math.floor(n / 864e5), 'days'], [Math.floor(n / 36e5) % 24, 'hours'], [Math.floor(n / 6e4) % 60, 'minutes'], [Math.floor(n / 1e3) % 60, 'seconds']];
   return <div className="flip" role="timer" aria-label={`${v[0][0]} days to go`}>{v.map(([x, t]) => <span key={t} aria-hidden="true"><b key={x}>{String(x).padStart(2, '0')}</b><small>{t}</small></span>)}</div>;
 }
-export function Services({ items }) {
-  const [on, setOn] = useState(0);
-  return <div className="svc">
-    <div className="svcpic" aria-hidden="true">{items.map((x, i) => <img key={x.slug} src={asset(`/img/${x.img}.webp`)} alt="" loading="lazy" data-n={x.img} className={i === on ? 'on' : ''} />)}<em className="sample">Sample photo</em></div>
-    <ul>{items.map((x, i) => <li key={x.slug} data-r style={{ '--d': i * 0.05 + 's' }}><Link href={x.href} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} className={i === on ? 'on' : ''}><span><b>{x.name}</b><small>{x.line}</small></span><i>Learn more</i></Link></li>)}</ul>
+// Services in three tabs that match the logo. A plane moves to the tab you pick; the photo fades into the list.
+export function Services({ items, groups }) {
+  const [g, setG] = useState(0), [on, setOn] = useState({}); const tabs = useRef([]); const still = useReducedMotion();
+  useEffect(() => { const f = () => { const k = groups.findIndex((x) => '#' + x[0] === location.hash); if (k > -1) { setG(k); tabs.current[k]?.closest('.svt').scrollIntoView(); } }; f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, [groups]);
+  const key = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (g + d + groups.length) % groups.length; setG(k); tabs.current[k].focus(); };
+  const list = groups.map(([id]) => items.filter((x) => x.group === id)), cur = list[g][on[g] || 0];
+  return <div className="svt">
+    <div className="svtabs" role="tablist" aria-label="Services" onKeyDown={key}>{groups.map(([id, t], i) => <button key={id} id={'tab-' + id} role="tab" aria-selected={i === g} aria-controls={'panel-' + id} tabIndex={i === g ? 0 : -1} ref={(el) => { tabs.current[i] = el; }} onClick={() => { setG(i); track('service_tab', { tab: id }); }}>{t}{i === g && <motion.i layoutId="svtab" transition={still ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 24 }}><svg viewBox="-20 -10 32 20" aria-hidden="true"><path d="M10 0L-6-2L-10-8L-12.500-8L-10.500-1.500L-14-.8L-16-3.500L-17.500-3.500L-16.300 0L-17.500 3.500L-16 3.500L-14 .8L-10.500 1.500L-12.500 8L-10 8L-6 2Z" fill="currentColor" /></svg></motion.i>}</button>)}</div>
+    <div className="svbody"><div className="svpic" aria-hidden="true">{items.map((x) => <img key={x.slug} src={asset(`/img/${x.img}.webp`)} alt="" loading="lazy" data-n={x.img} className={x === cur ? 'on' : ''} />)}</div><em className="sample">Sample photo</em>
+      {groups.map(([id, , line], i) => <div key={id} className="svlist" role="tabpanel" id={'panel-' + id} aria-labelledby={'tab-' + id} hidden={i !== g}><p>{line}</p><ul>{list[i].map((x, k) => <li key={x.slug}><Link href={x.href} onMouseEnter={() => setOn({ ...on, [i]: k })} onFocus={() => setOn({ ...on, [i]: k })} className={k === (on[i] || 0) ? 'on' : ''}><span><b>{x.name}</b><small>{x.line}</small></span><i>Learn more</i></Link></li>)}</ul></div>)}</div>
+    <div className="svask"><p><b>Not sure which visa fits?</b> Tell us your plans and we will point you to the right one.</p><Link className="btn" href="/contact-us/?for=visa#book">Book a visa consultation</Link></div>
   </div>;
 }

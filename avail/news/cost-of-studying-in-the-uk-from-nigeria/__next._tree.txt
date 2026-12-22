@@ -1,9 +1,0 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/11aywrgyn0eem.css","style"]
-:HC["/",""]
-:HL["/aicl-prototype/avail/img/logo-white.png","image"]
-:HL["/aicl-prototype/avail/img/uk.webp","image"]
-4:[["children",{"s":"__PAGE__","h":160}]]
-3:[["children",{"s":{"n":"slug","t":"d","k":"cost-of-studying-in-the-uk-from-nigeria","s":[]},"h":131168,"c":"$Q4"}]]
-2:[["children",{"s":"news","h":262240,"c":"$Q3"}]]
-1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"z31sgALsnuASjhzkd3DPf","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

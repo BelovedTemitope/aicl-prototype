@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'motion/react';
 import { QUAL, DEST, routes } from '@/lib/checker';
 import { Stamp } from './art';
+import { VISA_TOPICS } from '@/lib/services';
 import { COSTS, naira, asOf } from '@/lib/costs';
 import { wa, WA_EXPO, track } from '@/lib/site';
 
@@ -12,7 +13,7 @@ const Barcode = () => <svg className="barcode" viewBox="0 0 120 40" preserveAspe
 export function Checker({ dest = 'UK', full = false }) {
   const [q, setQ] = useState('HND'), [g, setG] = useState(1), [d, setD] = useState(dest), [show, setShow] = useState(false);
   useEffect(() => { const v = new URLSearchParams(location.search).get('q'); if (full && QUAL[v]) { setQ(v); setG(0); } }, []);
-  const list = routes(q, g), place = d === 'Not sure yet' ? 'abroad' : `in ${['UK', 'USA'].includes(d) ? 'the ' + d : d}`;
+  const list = routes(q, g), place = d === 'Not sure yet' ? 'abroad' : `in ${d === 'UK' ? 'the UK' : d}`;
   const msg = `Hi Avail, I have${/^[AH]/.test(q) ? " an" : /^(B|M)/.test(q) ? " a" : ""} ${q} (${QUAL[q][g]}) and I want to study ${place}. The checker suggested: ${list.map((r) => r[0]).join(' or ')}. Can you help me?`;
   const Field = ({ label, id, value, set, opts }) => full
     ? <fieldset><legend>{label}</legend><div className="opts">{opts.map(([v, t]) => <button type="button" key={t} aria-pressed={v === value} onClick={() => set(v)}>{t}</button>)}</div></fieldset>
@@ -68,24 +69,26 @@ export function CostTool({ start = 'UK' }) {
 
 const F = ({ id, label, type = 'text', auto, req = true, opts }) => <label htmlFor={id}><span>{label}</span>{opts ? <select id={id} name={id} required={req} defaultValue=""><option value="" disabled>Choose one</option>{opts.map((o) => <option key={o}>{o}</option>)}</select> : <input id={id} name={id} type={type} autoComplete={auto} required={req} />}</label>;
 export function LeadForm({ kind = 'consult' }) {
-  const [done, setDone] = useState(null); const expo = kind === 'expo', ielts = kind === 'ielts';
+  const [done, setDone] = useState(null); const expo = kind === 'expo', ielts = kind === 'ielts'; const [visa, setVisa] = useState(kind === 'visa');
+  useEffect(() => { if (kind === 'consult' && new URLSearchParams(location.search).get('for') === 'visa') setVisa(true); }, [kind]);
   const submit = (e) => {
     e.preventDefault(); const v = Object.fromEntries(new FormData(e.target));
     const m = expo ? `Hi Avail, please reserve my free spot at the Avail Education Expo 2027.\nName: ${v.name}\nEmail: ${v.email}\nLevel: ${v.level}\nCountry: ${v.country}`
-      : ielts ? `Hi Avail, I want to register for a test.\nName: ${v.name}\nTest: ${v.test}\nWhen: ${v.when}` : `Hi Avail, I'd like a free consultation.\nName: ${v.name}\nWhere: ${v.where}\nCountry: ${v.country}\nLevel: ${v.level}`;
-    track('generate_lead', { form: kind }); setDone({ name: v.name.split(' ')[0], href: wa(m, expo ? WA_EXPO : undefined) });
+      : ielts ? `Hi Avail, I want to register for a test.\nName: ${v.name}\nTest: ${v.test}\nWhen: ${v.when}` : visa ? `Hi Avail, I'd like a visa consultation.\nName: ${v.name}\nWhere: ${v.where}\nI need help with: ${v.topic}\nCountry: ${v.country}` : `Hi Avail, I'd like a free consultation.\nName: ${v.name}\nWhere: ${v.where}\nCountry: ${v.country}\nLevel: ${v.level}`;
+    track('generate_lead', { form: visa ? 'visa' : kind }); setDone({ name: v.name.split(' ')[0], href: wa(m, expo ? WA_EXPO : undefined) });
   };
   if (done) return <motion.div className="form done" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} role="status"><h3>Thank you, {done.name}. One more step.</h3><p>Send your details to us on WhatsApp and a counsellor will confirm{expo ? ' your spot' : ''}.</p><a className="btn wa" href={done.href} target="_blank" rel="noopener">Send on WhatsApp</a><button className="textbtn" onClick={() => setDone(null)}>Change my details</button></motion.div>;
   const levels = ["Bachelor's", "Master's", 'Foundation or pathway', 'PhD', 'Not sure yet'];
   return (
     <form className="form" onSubmit={submit} id={expo ? 'register' : 'book'}>
-      <h2>{expo ? 'Reserve your free spot' : ielts ? 'Register for a test' : 'Book your free consultation'}</h2>
+      <h2>{expo ? 'Reserve your free spot' : ielts ? 'Register for a test' : visa ? 'Book a visa consultation' : 'Book your free consultation'}</h2>
       <F id="name" label="Full name" auto="name" />
       {expo && <F id="email" label="Email" type="email" auto="email" />}
       {ielts ? <><F id="test" label="Which test?" opts={['IELTS', 'TOEFL', 'PTE', 'SAT', 'GRE', 'GMAT', 'ACT', 'Not sure yet']} /><F id="when" label="When do you want to write it?" opts={['Within 1 month', '1 to 3 months', 'After 3 months', 'Not sure yet']} /></> : <>
         {!expo && <F id="where" label="Where should we meet?" opts={['Ikeja office', 'Alapere office', 'Online']} />}
-        <div className="two"><F id="country" label="Country" opts={expo ? ['UK', 'North America', 'Europe', 'Australia or New Zealand', 'Asia', 'Ghana', 'Not sure yet'] : DEST} /><F id="level" label="Level" opts={levels} /></div></>}
-      <button className="btn">{expo ? 'Reserve my free spot' : ielts ? 'Ask about dates' : 'Book my free consultation'}</button>
+        {visa && <F key="topic" id="topic" label="What do you need help with?" opts={VISA_TOPICS} />}
+        <div className={visa ? '' : 'two'}><F id="country" label="Country" opts={expo ? ['UK', 'Canada', 'Europe', 'Australia or New Zealand', 'Asia', 'Ghana', 'Not sure yet'] : DEST} />{!visa && <F id="level" label="Level" opts={levels} />}</div></>}
+      <button className="btn">{expo ? 'Reserve my free spot' : ielts ? 'Ask about dates' : visa ? 'Book my visa consultation' : 'Book my free consultation'}</button>
       <small>We use your details only to reply to you. <Link href="/privacy-policy/">Privacy policy</Link></small>
     </form>
   );
