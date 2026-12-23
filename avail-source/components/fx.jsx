@@ -63,16 +63,20 @@ export function HeroWindow() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', still ? '0%' : '11%']); const ys = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -36]);
   useEffect(() => { if (still) return; const t = setInterval(() => setI((v) => (v + 1) % STOPS.length), 4200); return () => clearInterval(t); }, [still]);
+  // While the first screen shows, phones hide the second WhatsApp button and the floating bubble.
+  useEffect(() => { const c = document.documentElement.classList, o = new IntersectionObserver(([e]) => c.toggle('onhero', e.intersectionRatio > 0.3), { threshold: [0, 0.3, 0.6] }); o.observe(ref.current); return () => { o.disconnect(); c.remove('onhero'); }; }, []);
   return (
     <div className="herowin" ref={ref}>
       <div className="window"><motion.div style={{ y }} className="view">
-        {STOPS.map(([s, c], k) => (k === 0 || k === i || k === (i + 1) % STOPS.length || k === (i + STOPS.length - 1) % STOPS.length) && <img key={s} src={asset(`/img/${s}.webp`)} alt={k === 0 ? 'London at dusk seen from an airplane window' : ''} className={k === i ? 'on' : ''} />)}
+        {STOPS.map(([s, c], k) => (k === 0 || k === i || k === (i + 1) % STOPS.length || k === (i + STOPS.length - 1) % STOPS.length) && <img key={s} src={asset(`/img/${s}.webp`)} alt={k === 0 ? 'London at dusk seen from an airplane window' : ''} data-c={s} className={k === i ? 'on' : ''} />)}
       </motion.div><i className="shade" /></div>
       <motion.img style={{ y: ys }} className="student" src={asset('/img/hero-student.webp')} width="973" height="1300" alt="Nigerian student with a backpack, ready to study abroad" fetchPriority="high" />
       <div className="nextstop" aria-hidden="true"><small>Next stop</small><AnimatePresence mode="wait"><motion.b key={i} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.3 }}>{STOPS[i][1]}</motion.b></AnimatePresence></div>
+      <div className="hdots" aria-hidden="true">{STOPS.map(([s], k) => <i key={s} className={k === i ? 'on' : ''} />)}</div>
     </div>
   );
 }
+export const WaIcon = () => <svg className="wai" viewBox="0 0 24 24" aria-hidden="true"><path d={'M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.800-1.400.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.700 2.300.800 3.200.600.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.1-.3-.2-.5-.3z'} fill="currentColor" /></svg>;
 
 export function FlightSteps({ steps }) {
   const box = useRef(null), line = useRef(null), plane = useRef(null);

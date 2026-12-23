@@ -162,3 +162,22 @@ main section{overflow-x:clip}
 .voices figure{isolation:isolate;overflow:hidden}.voices .deco{--u:.82px}@media(max-width:760px){.deco .s2,.deco .s4{display:none}.voices .deco{--u:.6px}}
 
 .theme{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:16px}footer .legal{padding-bottom:84px}.theme select{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-weight:650;cursor:pointer}
+
+/* Phone first screen: the student in front of a changing city, headline above, buttons below. Always dark, in both themes. */
+.mlead,.hdots,.wai{display:none}
+@media(max-width:760px){
+.hero{--hh:clamp(600px,100svh,860px);--sw:calc((var(--hh) - 208px)*.748);--ink:#F7F2FC;--soft:#C3B4D4;height:var(--hh);padding:0;overflow:hidden;isolation:isolate;background:#12071f;color:#F7F2FC}
+.hero>.split{height:100%;display:block;position:static}.hero>.split>div:first-child{height:100%;display:flex;flex-direction:column;padding:90px 0 24px;position:relative;z-index:3}
+.hero .wa-l{color:#FFB800}.hero h1{font-size:clamp(35px,10.3vw,44px);line-height:1.03;text-shadow:0 2px 24px #12071f99}.hero .lead,.hero .does{display:none}
+.hero .row{margin-top:auto;display:grid;grid-template-columns:1fr 54px;gap:10px;flex-wrap:nowrap}.hero .row .btn{min-height:54px;padding-inline:12px}.hero .row .wa{padding:0}.hero .row .wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wai{display:block;width:29px}
+.mlead{display:block;text-align:center;font-size:15px;color:#E6DCF0;margin-top:13px}
+.herowin{position:absolute;inset:0;z-index:0;width:auto;margin:0;padding:0}.herowin .window{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;aspect-ratio:auto}.herowin .shade{display:none}
+.herowin .view{inset:0}.herowin .view img{object-position:0 50%}.herowin .view img[data-c=canada]{object-position:8% 50%}.herowin .view img[data-c=ireland]{object-position:55% 50%}.herowin .view img[data-c=australia]{object-position:60% 50%}
+.herowin .view img[data-c=germany]{top:21%;height:86%;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
+.herowin .window::after{content:'';position:absolute;inset:0;background:linear-gradient(#1a0730f7 0,#260a40d1 27%,#2a0b4526 50%,#2a0b4540)}
+.herowin .student{width:var(--sw);left:39%;margin-left:calc(var(--sw)*-.5);bottom:0;-webkit-mask:none;mask:none}
+.herowin::after{content:'';position:absolute;inset:auto 0 0;height:min(300px,40%);z-index:4;background:linear-gradient(transparent,#12071fe8 55%,#12071f 82%)}
+.herowin .nextstop{left:auto;right:18px;top:auto;bottom:192px;width:auto;min-width:112px;background:#fff;color:#1B0F28}
+.hdots{display:flex;gap:7px;justify-content:center;position:absolute;z-index:5;left:0;right:0;bottom:142px}.hdots i{width:8px;height:5px;border-radius:9px;background:#ffffff80;transition:.3s}.hdots i.on{width:26px;background:#FFB800}
+.onhero .bubble{opacity:0;visibility:hidden}.onhero .top .btn.wa{display:none}.bubble{transition:opacity .25s,visibility .25s}
+}

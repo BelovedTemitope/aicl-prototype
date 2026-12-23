@@ -1,4 +1,4 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/0mn4a71m3mt2x.css","style"]
+:HL["/aicl-prototype/avail/_next/static/chunks/2zm45b2gv96_3.css","style"]
 :HC["/",""]
 :HL["/aicl-prototype/avail/img/logo-full.svg","image"]
 :HL["/aicl-prototype/avail/img/dubai.webp","image"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"dubai","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"countries","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"w-XR3GvzjBTaW-HjTXysf","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"WuBfUFFLwQXsYPnwS509M","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

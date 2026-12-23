@@ -19,4 +19,6 @@ html[data-theme=light]{
 & .chat .us{background:#E9D6F6}& .panel .chat .us{background:#fff}& .panel .voices li{background:#fff}& .tmenu>div{background:#fff}
 & .road .tar{stroke:#4a2f69}& footer{background:var(--panel)}
 & .nbar button::before{background:#D9C2E8}
+& .hero{--g1:#E3C4F5}
+@media(max-width:760px){& body:has(.hero) .top{background:#fff}& .hero .window{box-shadow:none}}
 }

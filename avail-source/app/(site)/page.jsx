@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { HeroWindow, FlightSteps, Services, WaLink } from '@/components/fx';
+import { HeroWindow, WaIcon, FlightSteps, Services, WaLink } from '@/components/fx';
 import { NewsSlider } from '@/components/play';
 import { Voices, Stamp, Deco } from '@/components/art';
 import { ToolCards, LeadForm } from '@/components/tools';
@@ -15,9 +15,10 @@ export default function Home() {
     <Ld data={{ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Avail International Consult Limited', alternateName: ['AICL', 'Avail'], url: DOMAIN, foundingDate: '2011', telephone: PHONES[0], areaServed: 'Nigeria', address: { '@type': 'PostalAddress', streetAddress: '5 Sadiku Street, Agidingbi', addressLocality: 'Ikeja', addressRegion: 'Lagos', addressCountry: 'NG' } }} />
     <Ld data={faqLd(HOMEFAQ)} />
     <section className="hero"><div className="wrap split"><div>
-      <h1 className="rise">Study, work and relocate abroad with Avail</h1>
+      <h1 className="rise">Study, work and relocate abroad <span className="wa-l">with Avail</span></h1>
       <p className="lead rise d1">Avail International Consult is a study abroad agency in Lagos. We guide you through university admission, student, visit and work visas, relocation and English tests for the UK, Canada, Germany and more.</p>
-      <div className="row rise d2"><Link className="btn" href="/contact-us/">Book a free consultation</Link><WaLink msg="Hi Avail, I'd like to speak to a counsellor." from="hero" /></div>
+      <div className="row rise d2"><Link className="btn" href="/contact-us/">Book a free consultation</Link><WaLink msg="Hi Avail, I'd like to speak to a counsellor." from="hero"><WaIcon /><span>Chat on WhatsApp</span></WaLink></div>
+      <p className="mlead rise d3">Admission, visa guidance and English tests</p>
       <ul className="does rise d3" aria-label="What we do">{[['University admission', '/services/study/#university-admission'], ['Student visas', '/services/study/#student-visa'], ['Visit visas', '/services/visit/'], ['Work visas', '/services/work/'], ['Relocation', '/services/relocate/'], ['IELTS and tests', '/exams/']].map(([t, h]) => <li key={h}><Link href={h}>{t}</Link></li>)}</ul>
     </div><HeroWindow /></div></section>
     <section className="unis" aria-label="Universities"><div className="wrap trust"><p><b>Since 2011</b>placing Nigerian students</p><p><b>1,135+</b>students helped abroad</p><p><b>4.7 on Google</b>from 71 reviews in Ikeja</p><p><b>Best Performing Agent</b>Oxford International, 2023</p></div><div className="marq"><div>{[...UNIS, ...UNIS].map(([n, t], i) => <img key={i} src={asset(`/img/uni/${n}.webp`)} alt={i < UNIS.length ? t : ''} />)}</div></div></section>
