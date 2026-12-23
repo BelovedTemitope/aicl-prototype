@@ -1,9 +1,10 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/2zm45b2gv96_3.css","style"]
-:HC["/",""]
+:HL["/aicl-prototype/avail/_next/static/chunks/0lscpt2479j5t.css","style"]
+:HL["/aicl-prototype/avail/_next/static/media/figtree_latin_wght_normal.p.08sr_7r2rzxl4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aicl-prototype/avail/_next/static/media/red_hat_display_latin_wght_normal.p.0i19_zvmn6g2i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/aicl-prototype/avail/img/logo-full.svg","image"]
-:HL["/aicl-prototype/avail/img/australia.webp","image"]
+:HL["/aicl-prototype/avail/img/australia.webp","image",{"imageSrcSet":"/aicl-prototype/avail/img/w/australia-360.webp 360w, /aicl-prototype/avail/img/w/australia-720.webp 720w, /aicl-prototype/avail/img/australia.webp 840w","imageSizes":"(max-width:760px) 62vw, 380px","fetchPriority":"high"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"australia","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"countries","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"WuBfUFFLwQXsYPnwS509M","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"zT2ziRflNyLRlaNX64K7-","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

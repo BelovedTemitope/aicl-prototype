@@ -56,3 +56,12 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 - `Deco` in `components/art.jsx` draws the logo doodles in two opposite corners. Alternate `side="r"` and `side="g"` down a page. Icons are in `public/img/d`.
 - `colour-options/` holds five alternative colour schemes, not used on the site.
 - Themes: Match my device (default), Light, Dark. Footer menu in `components/theme.jsx`, saved in localStorage as `avail-theme`. `app/layout.jsx` sets it before the page paints. Dark colours are the variables in `app/globals.css`; light overrides are in `app/light.css`. Use `var(--acct)` for accent text, `var(--yellow)` only for fills.
+
+## Added 23 Dec 2026 (fifth round: launch-ready)
+- **Hosting it: read `deploy/DEPLOY.md`.**
+- `components/img.jsx` shows every photo with phone-sized copies made by `scripts/images.mjs` at build time. Add photos to `public/img` as .webp.
+- `components/use.js` replaces the animation library everywhere except the suitcase on the About page. Smooth scrolling (Lenis) loads on computers only.
+- "Latest at Avail": edit `lib/insta.js`, pictures in `public/img/ig`.
+- Ikeja and Alapere pages: facts in `lib/site.js`, copy in each page. Keep the two texts different, and keep them linked from the footer and the Lagos page.
+- Tracking: `GTM` in `lib/site.js`, loaded in `app/layout.jsx` only in the launch build on the real domain. `generate_lead` fires when an enquiry is sent, not when the form is filled.
+- Old addresses: `public/.htaccess` and `public/_redirects`.

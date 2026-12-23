@@ -2,18 +2,18 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Lenis from 'lenis';
-import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, AnimatePresence, useReducedMotion } from 'motion/react';
+import { Img } from './img';
+import { useProgress, useStill, calm } from './use';
 import { asset, wa, WA, track } from '@/lib/site';
 
 // Smooth scrolling plus one observer that reveals anything with data-r
 export function Motion() {
   const path = usePathname();
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const l = new Lenis({ lerp: 0.12, anchors: true });
-    let id; const f = (t) => { l.raf(t); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f);
-    return () => { cancelAnimationFrame(id); l.destroy(); };
+    if (calm() || !matchMedia('(pointer:fine)').matches) return;
+    // Computers only. Phones already scroll smoothly on their own, so they never download this.
+    let id, l, off; import('lenis').then(({ default: Lenis }) => { if (off) return; l = new Lenis({ lerp: 0.12, anchors: true }); const f = (t) => { l.raf(t); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); });
+    return () => { off = true; cancelAnimationFrame(id); l?.destroy(); };
   }, []);
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
@@ -34,8 +34,7 @@ function ToolsMenu({ path }) {
 export function Header() {
   const [open, setOpen] = useState(false); const [solid, setSolid] = useState(false); const path = usePathname();
   const topic = path.includes('/countries/') && path !== '/countries/' ? ` I'm looking at ${path.split('/').filter(Boolean).pop()}.` : '';
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, 'change', (y) => setSolid(y > 24));
+  useEffect(() => { const f = () => setSolid(scrollY > 24); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; const k = (e) => e.key === 'Escape' && setOpen(false); addEventListener('keydown', k); return () => { removeEventListener('keydown', k); document.body.style.overflow = ''; }; }, [open]);
   return (
@@ -46,11 +45,11 @@ export function Header() {
         <div className="cta"><WaLink className="btn sm wa" msg={`Hi Avail, I want to study abroad.${topic}`} from="header">WhatsApp</WaLink><Link className="btn sm" href="/contact-us/">Book free<span>&nbsp;consultation</span></Link></div>
         <button className="burger" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /></button>
       </div>
-      <AnimatePresence>{open && (
-        <motion.nav className="sheet" aria-label="Mobile" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25 }}>
-          {[...NAV, ...TOOLS, ['Our Lagos offices', '/study-abroad-agency-lagos/'], ['Questions', '/faq/']].map(([t, h], i) => <motion.span key={h} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}><Link href={h}>{t}</Link></motion.span>)}
+      {open && (
+        <nav className="sheet" aria-label="Mobile">
+          {[...NAV, ...TOOLS, ['Our Lagos offices', '/study-abroad-agency-lagos/'], ['Questions', '/faq/']].map(([t, h], i) => <span key={h} style={{ '--i': i }}><Link href={h}>{t}</Link></span>)}
           <Link className="btn" href="/contact-us/">Book a free consultation</Link>
-        </motion.nav>)}</AnimatePresence>
+        </nav>)}
     </header>
   );
 }
@@ -59,19 +58,19 @@ export function WaLink({ msg, n = WA, className = 'btn wa', children = 'Chat on 
 }
 const STOPS = [['uk', 'London'], ['canada', 'Toronto'], ['germany', 'Berlin'], ['ireland', 'Dublin'], ['australia', 'Sydney']];
 export function HeroWindow() {
-  const [i, setI] = useState(0); const ref = useRef(null); const still = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', still ? '0%' : '11%']); const ys = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -36]);
-  useEffect(() => { if (still) return; const t = setInterval(() => setI((v) => (v + 1) % STOPS.length), 4200); return () => clearInterval(t); }, [still]);
+  const [i, setI] = useState(0), [go, setGo] = useState(false); const ref = useRef(null), view = useRef(null), pic = useRef(null);
+  useProgress(ref, [0, 0], [1, 0], (v) => { if (calm()) return; view.current.style.transform = `translateY(${v * 11}%)`; pic.current.style.transform = `translateY(${v * -36}px)`; });
+  // London loads with the page. The other cities wait until everything else is in.
+  useEffect(() => { if (calm()) return; let t, a; const f = () => { a = setTimeout(() => { setGo(true); t = setInterval(() => setI((v) => (v + 1) % STOPS.length), 4200); }, 1800); }; document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }); return () => { clearTimeout(a); clearInterval(t); removeEventListener('load', f); }; }, []);
   // While the first screen shows, phones hide the second WhatsApp button and the floating bubble.
   useEffect(() => { const c = document.documentElement.classList, o = new IntersectionObserver(([e]) => c.toggle('onhero', e.intersectionRatio > 0.3), { threshold: [0, 0.3, 0.6] }); o.observe(ref.current); return () => { o.disconnect(); c.remove('onhero'); }; }, []);
   return (
     <div className="herowin" ref={ref}>
-      <div className="window"><motion.div style={{ y }} className="view">
-        {STOPS.map(([s, c], k) => (k === 0 || k === i || k === (i + 1) % STOPS.length || k === (i + STOPS.length - 1) % STOPS.length) && <img key={s} src={asset(`/img/${s}.webp`)} alt={k === 0 ? 'London at dusk seen from an airplane window' : ''} data-c={s} className={k === i ? 'on' : ''} />)}
-      </motion.div><i className="shade" /></div>
-      <motion.img style={{ y: ys }} className="student" src={asset('/img/hero-student.webp')} width="973" height="1300" alt="Nigerian student with a backpack, ready to study abroad" fetchPriority="high" />
-      <div className="nextstop" aria-hidden="true"><small>Next stop</small><AnimatePresence mode="wait"><motion.b key={i} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.3 }}>{STOPS[i][1]}</motion.b></AnimatePresence></div>
+      <div className="window"><div className="view" ref={view}>
+        {STOPS.map(([s], k) => (k === 0 || (go && (k === i || k === (i + 1) % STOPS.length || k === (i + STOPS.length - 1) % STOPS.length))) && <Img key={s} n={s} eager sizes="(max-width:760px) 130vw, 420px" alt={k === 0 ? 'London at dusk seen from an airplane window' : ''} data-c={s} className={k === i ? 'on' : ''} />)}
+      </div><i className="shade" /></div>
+      <Img ref={pic} n="hero-student" eager sizes="(max-width:760px) 330px, 400px" className="student" alt="Nigerian student with a backpack, ready to study abroad" fetchPriority="high" />
+      <div className="nextstop" aria-hidden="true"><small>Next stop</small><b key={i}>{STOPS[i][1]}</b></div>
       <div className="hdots" aria-hidden="true">{STOPS.map(([s], k) => <i key={s} className={k === i ? 'on' : ''} />)}</div>
     </div>
   );
@@ -80,16 +79,13 @@ export const WaIcon = () => <svg className="wai" viewBox="0 0 24 24" aria-hidden
 
 export function FlightSteps({ steps }) {
   const box = useRef(null), line = useRef(null), plane = useRef(null);
-  const { scrollYProgress } = useScroll({ target: box, offset: ['start 80%', 'end 60%'] });
-  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
   const draw = (v) => {
     const l = line.current; if (!l) return; const n = l.getTotalLength(), d = Math.max(0, Math.min(1, v)) * n;
     const a = l.getPointAtLength(d), b = l.getPointAtLength(Math.min(n, d + 2)), c = l.getPointAtLength(Math.max(0, d - 2));
     plane.current.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${(Math.atan2(b.y - c.y, b.x - c.x) * 180) / Math.PI})`);
     l.style.strokeDasharray = `${d} ${n}`; box.current.style.setProperty('--p', v);
   };
-  useMotionValueEvent(p, 'change', draw);
-  useEffect(() => { draw(p.get()); }, []);
+  useProgress(box, [0, 0.8], [1, 0.6], draw); useEffect(() => { draw(0); }, []);
   const d = 'M10 120 C 180 10, 260 10, 380 80 S 640 150, 760 70 S 1000 0, 1190 60';
   return (
     <div className="flight" ref={box}>
@@ -107,17 +103,19 @@ export function Countdown() {
 }
 // Services in four tabs. A plane moves to the tab you pick; the photo fades into the list.
 export function Services({ items, groups }) {
-  const [g, setG] = useState(0), [on, setOn] = useState({}); const tabs = useRef([]), box = useRef(null), tx = useRef(null); const still = useReducedMotion(); const [seen, setSeen] = useState(false), [stop, setStop] = useState(false);
+  const [g, setG] = useState(0), [on, setOn] = useState({}); const tabs = useRef([]), box = useRef(null), tx = useRef(null); const still = useStill(); const [seen, setSeen] = useState(false), [stop, setStop] = useState(false);
   // Phones: the tabs move on their own while on screen. A tap or sideways swipe stops them; scrolling past does not.
   useEffect(() => { const o = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: '-25% 0px -35% 0px' }); o.observe(box.current); return () => o.disconnect(); }, []);
   useEffect(() => { if (!seen || stop || still || !matchMedia('(max-width:760px)').matches) return; const t = setTimeout(() => setG((v) => (v + 1) % groups.length), 5000); return () => clearTimeout(t); }, [seen, stop, still, g, groups.length]);
   const swipe = (e) => { const [x, y] = tx.current || [], q = e.changedTouches[0]; tx.current = null; if (x === undefined) return; const dx = q.clientX - x, dy = Math.abs(q.clientY - y); if (dy > 12 && dy > Math.abs(dx)) return; setStop(true); if (Math.abs(dx) > 50) setG((v) => Math.max(0, Math.min(groups.length - 1, v + (dx < 0 ? 1 : -1)))); };
   useEffect(() => { const f = () => { const k = groups.findIndex((x) => '#' + x[0] === location.hash); if (k > -1) { setG(k); setStop(true); tabs.current[k]?.closest('.svt').scrollIntoView(); } }; f(); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, [groups]);
   const key = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (g + d + groups.length) % groups.length; setG(k); tabs.current[k].focus(); };
-  const list = groups.map(([id]) => items.filter((x) => x.group === id)), cur = list[g][on[g] || 0];
+  // The plane line sits under the chosen tab and glides to the next one.
+  const line = useRef(null); useEffect(() => { const f = () => { const t = tabs.current[g]; line.current.style.cssText = `width:${t.offsetWidth}px;transform:translate(${t.offsetLeft}px,${t.offsetTop + t.offsetHeight - 1}px)`; }; f(); document.fonts?.ready.then(f); addEventListener('resize', f); return () => removeEventListener('resize', f); }, [g]);
+  const list = groups.map(([id]) => items.filter((x) => x.group === id)), cur = list[g][on[g] || 0], next = list[(g + 1) % groups.length][0]; const had = useRef(new Set()); had.current.add(cur.slug); if (seen) had.current.add(next.slug);
   return <div className="svt" ref={box} onTouchStart={(e) => { tx.current = [e.touches[0].clientX, e.touches[0].clientY]; }} onTouchEnd={swipe}>
-    <div className="svtabs" role="tablist" aria-label="Services" onKeyDown={key}>{groups.map(([id, t], i) => <button key={id} id={'tab-' + id} role="tab" aria-selected={i === g} aria-controls={'panel-' + id} tabIndex={i === g ? 0 : -1} ref={(el) => { tabs.current[i] = el; }} onClick={() => { setG(i); track('service_tab', { tab: id }); }}>{t}{i === g && <motion.i layoutId="svtab" transition={still ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 24 }}><svg viewBox="-20 -10 32 20" aria-hidden="true"><path d="M10 0L-6-2L-10-8L-12.500-8L-10.500-1.500L-14-.8L-16-3.500L-17.500-3.500L-16.300 0L-17.500 3.500L-16 3.500L-14 .8L-10.500 1.500L-12.500 8L-10 8L-6 2Z" fill="currentColor" /></svg></motion.i>}</button>)}</div>
-    <div className="svbody"><div className="svpic" aria-hidden="true">{items.map((x) => <img key={x.slug} src={asset(`/img/${x.img}.webp`)} alt="" loading="lazy" data-n={x.img} className={x === cur ? 'on' : ''} />)}</div>
+    <div className="svtabs" role="tablist" aria-label="Services" onKeyDown={key}>{groups.map(([id, t], i) => <button key={id} id={'tab-' + id} role="tab" aria-selected={i === g} aria-controls={'panel-' + id} tabIndex={i === g ? 0 : -1} ref={(el) => { tabs.current[i] = el; }} onClick={() => { setG(i); track('service_tab', { tab: id }); }}>{t}</button>)}<i className="svline" ref={line}><svg viewBox="-20 -10 32 20" aria-hidden="true"><path d="M10 0L-6-2L-10-8L-12.500-8L-10.500-1.500L-14-.8L-16-3.500L-17.500-3.500L-16.300 0L-17.500 3.500L-16 3.500L-14 .8L-10.500 1.500L-12.500 8L-10 8L-6 2Z" fill="currentColor" /></svg></i></div>
+    <div className="svbody"><div className="svpic" aria-hidden="true">{items.filter((x) => had.current.has(x.slug)).map((x) => <Img key={x.slug} n={x.img} sizes="(max-width:760px) 94vw, 760px" data-n={x.img} className={x === cur ? 'on' : ''} />)}</div>
       <div className="svlists">{groups.map(([id, , line], i) => <div key={id} className="svlist" role="tabpanel" id={'panel-' + id} aria-labelledby={'tab-' + id} hidden={i !== g}><p>{line}</p><ul>{list[i].map((x, k) => <li key={x.slug}><Link href={x.href} onMouseEnter={() => setOn({ ...on, [i]: k })} onFocus={() => setOn({ ...on, [i]: k })} className={k === (on[i] || 0) ? 'on' : ''}><span><b>{x.name}</b><small>{x.line}</small></span><i>Learn more</i></Link></li>)}</ul></div>)}</div></div>
     <div className="svask"><p><b>Not sure which visa fits?</b> Tell us your plans and we will point you to the right one.</p><Link className="btn" href="/contact-us/?for=visa#book">Book a visa consultation</Link></div>
   </div>;

@@ -1,0 +1,52 @@
+# Avail International Consult. For Apache or LiteSpeed hosting (the usual cPanel set-up).
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# One address only: https, without www
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Old website addresses go to their new pages, so Google rankings and saved links carry over
+RewriteRule ^blog/?$ /news/ [R=301,L,NE]
+RewriteRule ^study-in-the-uk-from-nigeria-2027/?$ /news/cost-of-studying-in-the-uk-from-nigeria/ [R=301,L,NE]
+RewriteRule ^education-expo-2027/?$ /expo-2027/ [R=301,L,NE]
+RewriteRule ^exams/(gmat|gre|sat|toefl)/?$ /exams/ [R=301,L,NE]
+RewriteRule ^testimonials/?$ /#stories [R=301,L,NE]
+RewriteRule ^success-stories/?$ /#stories [R=301,L,NE]
+RewriteRule ^gallery-avail/?$ /about-avail-international-consult/ [R=301,L,NE]
+RewriteRule ^(university-of-gloucestershire-uk|uk)/?$ /countries/uk/ [R=301,L,NE]
+RewriteRule ^countries/(usa|mexico|barbados|czech-republic)/?$ /countries/ [R=301,L,NE]
+RewriteRule ^(aicl-application|application-received)/?$ /contact-us/ [R=301,L,NE]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+# Pages are always checked for a newer version. Built files have unique names, so they are kept for a year.
+<FilesMatch "\.(html|txt|xml|webmanifest)$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+<FilesMatch "\.(webp|jpg|png|svg)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<If "%{REQUEST_URI} =~ m#^/_next/static/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+AddType image/webp .webp

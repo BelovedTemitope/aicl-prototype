@@ -1,8 +1,12 @@
 {
   "name": "avail-website",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build" },
+  "scripts": {
+    "dev": "node scripts/images.mjs && next dev",
+    "build": "node scripts/images.mjs && next build",
+    "build:live": "NEXT_PUBLIC_LIVE=1 npm run build"
+  },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/red-hat-display": "^5.3.1",
@@ -11,5 +15,14 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
-  }
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ]
 }
