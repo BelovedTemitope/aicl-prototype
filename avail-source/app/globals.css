@@ -161,4 +161,4 @@ main section{overflow-x:clip}
 .deco .mv{animation:drift 8s ease-in-out infinite alternate;opacity:calc(var(--dood,.13)*1.5)}@keyframes drift{from{transform:translateY(5px) rotate(calc(var(--r) - 5deg))}to{transform:translateY(-11px) rotate(calc(var(--r) + 7deg))}}
 .voices figure{isolation:isolate;overflow:hidden}.voices .deco{--u:.82px}@media(max-width:760px){.deco .s2,.deco .s4{display:none}.voices .deco{--u:.6px}}
 
-.theme{display:inline-flex;align-items:center;gap:10px;margin-left:auto}.legal{align-items:center}.theme select{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-weight:650;cursor:pointer}@media(max-width:760px){.theme{margin-left:0;width:100%}}
+.theme{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:16px}footer .legal{padding-bottom:84px}.theme select{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-weight:650;cursor:pointer}

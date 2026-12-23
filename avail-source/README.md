@@ -55,4 +55,4 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 - Articles use `['h', heading]`, `['l', [list]]` and `['a', text, link, label]` blocks. Each ends with how Avail helps and a button.
 - `Deco` in `components/art.jsx` draws the logo doodles in two opposite corners. Alternate `side="r"` and `side="g"` down a page. Icons are in `public/img/d`.
 - `colour-options/` holds five alternative colour schemes, not used on the site.
-- Themes: Light (default), Dark, Match my device. Footer menu in `components/theme.jsx`, saved in localStorage as `avail-theme`. `app/layout.jsx` sets it before the page paints. Dark colours are the variables in `app/globals.css`; light overrides are in `app/light.css`. Use `var(--acct)` for accent text, `var(--yellow)` only for fills.
+- Themes: Dark (default), Light, Match my device. Footer menu in `components/theme.jsx`, saved in localStorage as `avail-theme`. `app/layout.jsx` sets it before the page paints. Dark colours are the variables in `app/globals.css`; light overrides are in `app/light.css`. Use `var(--acct)` for accent text, `var(--yellow)` only for fills.

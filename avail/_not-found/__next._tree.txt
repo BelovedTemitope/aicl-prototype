@@ -1,4 +1,4 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/3fn78off72kjn.css","style"]
+:HL["/aicl-prototype/avail/_next/static/chunks/0mn4a71m3mt2x.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"zk9h8HaV0NCPH_QiQr--a","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"w-XR3GvzjBTaW-HjTXysf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
