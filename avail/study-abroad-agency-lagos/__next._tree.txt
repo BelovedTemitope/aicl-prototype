@@ -1,8 +1,8 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/3aorqjgw_x39s.css","style"]
+:HL["/aicl-prototype/avail/_next/static/chunks/10wgm6z07ur86.css","style"]
 :HC["/",""]
 :HL["/aicl-prototype/avail/img/logo-full.svg","image"]
 :HL["/aicl-prototype/avail/img/lagos.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"study-abroad-agency-lagos","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":96,"c":"$Q2"}]]
-0:{"b":"VwiSxhe7231ofXVpHghjE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"S-4CDh2RrobmciEKpl-L8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

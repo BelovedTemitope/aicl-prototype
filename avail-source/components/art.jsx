@@ -7,7 +7,7 @@ const I = {
   clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3.500 2', people: 'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 9a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0M2.500 19c0-7 11-7 11 0M14.500 14.500c4-1.500 7 .5 7 4.500', calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
   ear: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z', doc: 'M6 3h8l4 4v14H6zM9 12h6M9 16h6', bag: 'M5 8h14v12H5zM9 8V5h6v3M9 8v12M15 8v12', steps: 'M3 20h5v-5h5v-5h5V5h3', star: 'M12 3l2.700 6 6.300.600-4.800 4.200 1.500 6.200-5.700-3.400L6.300 20l1.500-6.200L3 9.600 9.300 9z', bulb: 'M9 18h6M10 21h4M8 15c-6-5-1-12 4-12s10 7 4 12z',
 };
-const TONE = ['var(--yellow)', '#C08CF2', '#F7F2FC'];
+const TONE = ['var(--acct)', 'var(--tone2,#C08CF2)', 'var(--ink)'];
 export function Stamp({ icon = 'plane', word = 'AVAIL', i = 0, big }) {
   const s = i % 3, r = [-9, 6, -4, 8, -7, 5][i % 6];
   return <span className={'stamp' + (big ? ' big' : '')} style={{ color: TONE[s], '--r': r + 'deg', '--d': (i % 3) * 0.14 + 0.1 + 's' }} aria-hidden="true"><svg viewBox="0 0 140 140" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round">

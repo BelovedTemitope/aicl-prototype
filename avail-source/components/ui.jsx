@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { asset, IKEJA, ALAPERE, PHONES, tel } from '@/lib/site';
 import { WaLink } from './fx';
+import { ThemePicker } from './theme';
 import { AskCard } from './play';
 import { HeroStamps, Routes, Deco } from './art';
 import { ASK } from '@/lib/copy';
@@ -25,5 +26,5 @@ export function Footer({ ad }) {
     {col('Plan', [['Check my chances', '/eligibility/'], ['Plan my budget', '/study-cost/'], ['Document checklist', '/document-checklist/'], ['Tests and tutorials', '/exams/'], ['Questions', '/faq/']])}
     {col('Avail', [['About us', '/about-avail-international-consult/'], ['Services', '/services/'], ['News and guides', '/news/'], ['Education Fair 2027', '/expo-2027/'], ['Lagos offices', '/study-abroad-agency-lagos/'], ['Contact', '/contact-us/']])}
     <div><h4>Call us</h4>{PHONES.map((p) => <a key={p} href={tel(p)}>{p}</a>)}<a href="mailto:apps@availinternationalconsult.com">apps@availinternationalconsult.com</a></div></div>
-    <div className="wrap legal"><span>© 2026 Avail International Consult Limited</span>{ad ? <span>An independent education consultancy.</span> : <span>An independent education consultancy, not a government body.</span>}<Link href="/privacy-policy/">Privacy policy</Link></div></footer>;
+    <div className="wrap legal"><span>© 2026 Avail International Consult Limited</span>{ad ? <span>An independent education consultancy.</span> : <span>An independent education consultancy, not a government body.</span>}<Link href="/privacy-policy/">Privacy policy</Link><ThemePicker /></div></footer>;
 }

@@ -1,4 +1,4 @@
-:HL["/aicl-prototype/avail/_next/static/chunks/3aorqjgw_x39s.css","style"]
+:HL["/aicl-prototype/avail/_next/static/chunks/10wgm6z07ur86.css","style"]
 :HC["/",""]
 :HL["/aicl-prototype/avail/img/logo-full.svg","image"]
 :HL["/aicl-prototype/avail/img/graduation.webp","image"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"uk-visit-visa-fees-and-documents","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"news","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"(site)","h":262240,"c":"$Q2"}]]
-0:{"b":"VwiSxhe7231ofXVpHghjE","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"S-4CDh2RrobmciEKpl-L8","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

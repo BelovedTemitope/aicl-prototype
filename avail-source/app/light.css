@@ -1,0 +1,22 @@
+/* Light theme. Set by the footer menu; see components/theme.jsx. "Dark islands" keep the dark palette inside purple or photo areas. */
+html[data-theme=light]{
+--bg:#FFFFFF;--panel:#F3E8FA;--deep:#E9D6F6;--lift:#7E12A6;--ink:#1B0726;--soft:#4F3B60;--soft2:#4F3B60;--paper:#F6ECFC;--line:#D9C2E8;--g1:#E3C4F5;--g2:#F3E6FB;--g3:#E3C4F5;--g4:#F3E6FB;--rim:#69008C;--rim2:#C9A4E0;--doodc:#69008C;--dood:.1;--acct:#8A1DB5;--tone2:#A04FD0;color-scheme:light;
+& :is(.band,.unis,.voices figure,.tc.t1,.costout,.stack article:nth-child(2),.ex,.expo .wrap,.board,.flip,.case,.mono){--ink:#F7F2FC;--soft:#E2D2F0;--soft2:#E2D2F0;--acct:#FFB800;--lift:#C98BF0;--line:#ffffff33;--doodc:#fff;--tone2:#D9B0F7;color:var(--ink)}
+& .unis{background:#69008C}& .unis img{filter:grayscale(1) invert(1) brightness(1.2);mix-blend-mode:screen}& .unis p{color:#ecd9f7}& .trust b{color:#fff}
+& :is(.ex,.expo .wrap,.board,.flip){--bg:#0F0A17;--panel:#1A1127;--line:#3A2852;--rim:#2d1b42}
+& :is(.top,.foot) img[src*="logo-full"]{content:url(./logo-colour.svg)}
+& .top.solid{border-color:var(--line)}& .shade{display:none}
+& .window{box-shadow:0 0 0 3px var(--rim2),0 30px 70px -40px #3b0a5599}& .nextstop{background:#fff;color:#1B0F28;box-shadow:0 14px 40px -16px #3b0a5588}
+& .svtabs button{color:#8f78a4}& .svtabs :is(button:hover,button[aria-selected=true]){color:var(--ink)}& .svtabs i{background:linear-gradient(90deg,transparent,var(--acct) 70%)}
+& :is(.does,.svlist li){border-color:var(--line)}
+& .also .all{background:var(--purple);color:#fff;border-color:var(--purple)}
+& .form{background:#fff;box-shadow:0 0 0 2px var(--line),0 30px 70px -45px #3b0a5588}
+& .tc.t2{background:var(--paper)}& .offices article{background:var(--paper)}& .panel .offices article{background:#fff}
+& .stack article{box-shadow:0 -20px 50px -36px #3b0a5588}& .stack article:first-child{background:#EAD8F6}& .stack article:nth-child(3){background:#fff;box-shadow:0 0 0 2px var(--line),0 -20px 50px -36px #3b0a5588}
+& :is(.pass,.clip,.docs,.tear>div){box-shadow:0 30px 70px -50px #3b0a5588}& :is(.pass,.docs){background:var(--paper)}& .panel :is(.pass,.clip){background:#fff}
+& .cost input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--purple) var(--v),#D9C2E8 var(--v))}& .cost input[type=range]::-moz-range-track{background:#D9C2E8}
+& .tmenu>button::after{border-color:var(--acct)}& .pbody li::before{background:var(--acct)}& .routes .grid{stroke:#69008c26}& .routes .ln{stroke:#69008c66}
+& .chat .us{background:#E9D6F6}& .panel .chat .us{background:#fff}& .panel .voices li{background:#fff}& .tmenu>div{background:#fff}
+& .road .tar{stroke:#4a2f69}& footer{background:var(--panel)}
+& .nbar button::before{background:#D9C2E8}
+}
