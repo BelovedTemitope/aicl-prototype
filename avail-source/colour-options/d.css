@@ -1,0 +1,14 @@
+:root{--bg:#F3ECF8;--panel:#EBE1F3;--deep:#E4D7EE;--purple:#7F4A9C;--lift:#8E5AAB;--yellow:#F6C45A;--ink:#3A2550;--soft:#66527A;--paper:#FBF7FD;--line:#D6C6E2;--g1:#DDC9EA;--g2:#E9DDF2;--g3:#DDC9EA;--g4:#E9DDF2;--rim:#C7AEDA;--rim2:#DFCFEA;--doodc:#7F4A9C;--dood:.1;--acc:#8E4FB0;--card:#FBF7FD;--foot:#EBE1F3;color-scheme:light}
+.unis{background:var(--panel)}.trust b{color:var(--ink)}.band{background:#E0D0EC;color:var(--ink);--ink:#3A2550;--doodc:#7F4A9C}.band .head p,.flight li p{color:#5b4670}.ghost{stroke:#7f4a9c66}.flight .plane,.flight svg{color:var(--purple)}
+.btn.line{color:var(--ink)}.does,.svlist li{border-color:var(--line)}.top.solid{border-color:var(--line)}
+.top img,footer .foot img{content:url(/aicl-prototype/avail/img/logo-colour.svg)}
+.nextstop{background:#fff;color:#1B0F28}.svtabs button{color:#9b86ae}.svlist small,.nslide p,.pbody p{color:var(--soft)}
+.voices figure,.tc.t1{color:#fff;--ink:#fff}.voices figure{--doodc:#fff}.unis{color:var(--soft)}
+.also .all{background:var(--purple);color:#fff;border-color:var(--purple)}.arrow{text-decoration-color:var(--acc)}.arrow::after,.svlist a.on b{color:var(--acc)}
+.voices li,.tc.t0,.form{color:#1B0F28;box-shadow:0 30px 70px -45px #3b0a5588}.window{box-shadow:0 0 0 3px var(--rim2),0 30px 70px -40px #3b0a5599}.shade{display:none}
+.nslide small,.does svg{color:var(--acc)}.does li::before{color:var(--acc)}.faq summary::after{color:var(--acc)}
+.nbar{--ink:var(--purple)}.tc.t2{background:var(--panel2,var(--paper))}.offices article{background:var(--card)}
+.svtabs i{background:linear-gradient(90deg,transparent,var(--acc) 70%)}.svtabs svg{color:var(--acc)}
+footer{background:var(--foot)}
+.does li::before,.does li a::before,.svlist i::after,.svlist i{--yellow:var(--acc)}.does{--yellow:var(--acc)}.svlist a{--yellow:var(--acc)}.tc.t1,.band{--acc:var(--yellow)}.tc.t1 .arrow{text-decoration-color:var(--yellow)}.tc.t1 .arrow::after{color:var(--yellow)}
+.tc.t2 .stamp{color:var(--purple)!important}

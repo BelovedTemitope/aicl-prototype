@@ -10,7 +10,7 @@ import { Stamp } from './art';
 const WAI = 'M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.800-1.400.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.700 2.300.800 3.200.600.500-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.2-1.200-.1-.1-.3-.2-.5-.3z';
 export function Bubble({ expo }) {
   const path = usePathname(), last = path.split('/').filter(Boolean).pop();
-  const msg = expo ? 'Hi Avail, I have a question about the Education Expo 2027.' : path.includes('/countries/') && last !== 'countries' ? `Hi Avail, I'm looking at ${last === 'uk' ? 'UK' : last}. Can you help me?` : 'Hi Avail, I want to study abroad.';
+  const msg = expo ? 'Hi Avail, I have a question about the Education Fair 2027.' : path.includes('/countries/') && last !== 'countries' ? `Hi Avail, I'm looking at ${last === 'uk' ? 'UK' : last}. Can you help me?` : 'Hi Avail, I want to study abroad.';
   return <a className={'bubble' + (expo ? ' up' : '')} href={wa(msg, expo ? WA_EXPO : WA)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" onClick={() => track('click_whatsapp', { from: 'bubble' })}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={WAI} fill="currentColor" /></svg><span>Chat with us on WhatsApp</span></a>;
 }
 // The free guide: a luggage tag that swings in once a visitor is reading. Never covers the page, never asks for details first.
@@ -32,7 +32,7 @@ const useP = (offset) => { const ref = useRef(null); const { scrollYProgress } =
 export function TearTicket() {
   const still = useReducedMotion(); const [ref, p] = useP(['start 85%', 'center 40%']);
   const x = useTransform(p, [0.45, 1], [0, still ? 0 : 34]), r = useTransform(p, [0.45, 1], [0, still ? 0 : 9]), l = useTransform(p, [0, 0.45], [still ? 0 : -5, 0]);
-  return <motion.div className="tear" ref={ref} style={{ rotate: l }}><div className="tmain"><small>Avail Education Expo 2027</small><h3>One ticket.<br />Every university.</h3><dl><div><dt>Date</dt><dd>Sat 20 Feb</dd></div><div><dt>Doors</dt><dd>10am</dd></div><div><dt>Venue</dt><dd>Marriott, Ikeja</dd></div></dl></div>
+  return <motion.div className="tear" ref={ref} style={{ rotate: l }}><div className="tmain"><small>Avail Education Fair 2027</small><h3>One ticket.<br />Every university.</h3><dl><div><dt>Date</dt><dd>Sat 20 Feb</dd></div><div><dt>Doors</dt><dd>10am</dd></div><div><dt>Venue</dt><dd>Marriott, Ikeja</dd></div></dl></div>
     <motion.div className="tstub" style={{ x, rotate: r }}><small>Admit one</small><b>FREE</b><svg viewBox="0 0 60 26" preserveAspectRatio="none" aria-hidden="true">{[0, 3, 7, 9, 14, 17, 21, 26, 28, 33, 37, 40, 45, 49, 52, 56].map((q, i) => <rect key={q} x={q} width={i % 3 ? 1 : 2} height="26" />)}</svg></motion.div></motion.div>;
 }
 // Expo: three steps, each stamped on a card as you reach it
@@ -70,7 +70,7 @@ export function NewsSlider({ items }) {
   const run = seen && !hold && !stop && !still;
   const onScroll = () => { const t = tr.current, w = t.children[1].offsetLeft - t.children[0].offsetLeft; const k = Math.round(t.scrollLeft / w); if (k !== i) setI(k); };
   return <div className={'news' + (run ? ' run' : '')} ref={box} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} role="region" aria-roledescription="carousel" aria-label="Avail news">
-    <div className="ntrack" ref={tr} onScroll={onScroll}>{items.map((x, k) => <Link key={x.href} href={x.href} className={'nslide' + (k === i ? ' on' : '')} tabIndex={k === i ? 0 : -1} aria-hidden={k !== i}><img src={asset(`/img/${x.img}.webp`)} alt={x.alt} loading="lazy" /><span className="sample">Sample photo</span><div><small>{x.cat}</small><h3>{x.title}</h3><p>{x.ex}</p><span className="btn">{x.cta || 'Read more'}</span></div></Link>)}</div>
+    <div className="ntrack" ref={tr} onScroll={onScroll}>{items.map((x, k) => <Link key={x.href} href={x.href} className={'nslide' + (k === i ? ' on' : '')} tabIndex={k === i ? 0 : -1} aria-hidden={k !== i}><img src={asset(`/img/${x.img}.webp`)} alt={x.alt} loading="lazy" /><div><small>{x.cat}</small><h3>{x.title}</h3><p>{x.ex}</p><span className="btn">{x.cta || 'Read more'}</span></div></Link>)}</div>
     <div className="nbar">{items.map((x, k) => <button key={x.href} className={k === i ? 'on' : k < i ? 'past' : ''} onClick={() => go(k)} aria-label={`Show: ${x.title}`}><i onAnimationEnd={() => go((i + 1) % items.length)} /><span>{x.short}</span></button>)}<button className="npause" onClick={() => setStop(!stop)} aria-label={stop ? 'Play the news slider' : 'Pause the news slider'}>{stop ? '▶' : '❚❚'}</button></div></div>;
 }
 const LV = { bachelors: "Bachelor's or foundation", masters: "Master's", phd: 'PhD' };

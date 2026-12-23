@@ -6,7 +6,7 @@ export const COSTS = {
     fees: 1334, feesNote: 'Visa fee £558 plus one year of health surcharge £776. Longer courses pay more surcharge.',
     tuitionNote: "International fees run from about £9,000 to £30,000 for a master's and £11,400 to £38,000 for a bachelor's.",
     source: ['GOV.UK student visa: money you need', 'https://www.gov.uk/student-visa/money'] },
-  Canada: { sym: 'C$', code: 'CAD', rate: 1000, rateNote: 'approximate market rate, please check today’s', tuition: 20000, max: 50000, step: 500,
+  Canada: { sym: 'C$', code: 'CAD', rate: 950, rateNote: 'mid-market rate, December 2026', tuition: 20000, max: 50000, step: 500,
     living: [['Outside Quebec', 23448], ['Quebec', 24617]], livingNote: 'One year for a single student. The Quebec figure is the 2026 amount.',
     fees: 235, feesNote: 'Study permit C$150 plus biometrics C$85.',
     tuitionNote: 'Fees vary widely by college, province and course. Use the figure on your offer.',

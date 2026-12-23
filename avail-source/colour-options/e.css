@@ -1,0 +1,17 @@
+:root{--bg:#FFFFFF;--panel:#F4F4F6;--deep:#ECECF1;--purple:#69008C;--lift:#111C55;--yellow:#FF9F1C;--ink:#111C55;--soft:#4A4F6B;--paper:#FFFFFF;--line:#D9DBE6;--g1:#F0DDF8;--g2:#F9F2FC;--g3:#F0DDF8;--g4:#F9F2FC;--rim:#111C55;--rim2:#BFC3DA;--doodc:#858585;--dood:.16;--acc:#C2188B;--card:#F4F4F6;--foot:#111C55;color-scheme:light}
+.hero h1,h2{color:#69008C}.band h2,.tc h3{color:inherit}.unis{background:#F4F4F6}.trust b{color:#111C55}
+.form,.voices li,.tc.t0{box-shadow:0 0 0 2px var(--line)}
+.hero .btn:not(.wa):not(.line),.top .btn:not(.wa),.form .btn{background:#69008C;color:#fff}.form h2{color:#69008C}
+.btn.line{color:var(--ink)}.does,.svlist li{border-color:var(--line)}.top.solid{border-color:var(--line)}
+.top img,footer .foot img{content:url(/aicl-prototype/avail/img/logo-colour.svg)}
+.nextstop{background:#fff;color:#1B0F28}.svtabs button{color:#9b86ae}.svlist small,.nslide p,.pbody p{color:var(--soft)}
+.band,.voices figure,.tc.t1{color:#fff;--ink:#fff}.band{--doodc:#fff}.voices figure{--doodc:#fff}.unis{color:var(--soft)}
+.also .all{background:var(--purple);color:#fff;border-color:var(--purple)}.arrow{text-decoration-color:var(--acc)}.arrow::after,.svlist a.on b{color:var(--acc)}
+.voices li,.tc.t0,.form{color:#1B0F28;box-shadow:0 30px 70px -45px #3b0a5588}.window{box-shadow:0 0 0 3px var(--rim2),0 30px 70px -40px #3b0a5599}.shade{display:none}
+.nslide small,.does svg{color:var(--acc)}.does li::before{color:var(--acc)}.faq summary::after{color:var(--acc)}
+.nbar{--ink:var(--purple)}.tc.t2{background:var(--panel2,var(--paper))}.offices article{background:var(--card)}
+.svtabs i{background:linear-gradient(90deg,transparent,var(--acc) 70%)}.svtabs svg{color:var(--acc)}
+footer{background:var(--foot)}
+.tc.t2{background:#111C55;color:#fff;--ink:#fff;--soft:#d5d8ea}.tc.t2 p,.tc.t2 small{color:#d5d8ea}footer{color:#fff;--ink:#fff;--soft:#c9cde4;--line:#ffffff30}footer .foot img{content:url(/aicl-prototype/avail/img/logo-full.svg)}
+.does li::before,.does li a::before,.svlist i::after,.svlist i{--yellow:var(--acc)}.does{--yellow:var(--acc)}.svlist a{--yellow:var(--acc)}.tc.t1,.band{--acc:var(--yellow)}.tc.t1 .arrow{text-decoration-color:var(--yellow)}.tc.t1 .arrow::after{color:var(--yellow)}
+.tc.t2 .arrow{text-decoration-color:var(--yellow)}.tc.t2 .arrow::after{color:var(--yellow)}.voices li{background:#F4F4F6}

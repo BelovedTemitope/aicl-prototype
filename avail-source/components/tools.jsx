@@ -73,7 +73,7 @@ export function LeadForm({ kind = 'consult' }) {
   useEffect(() => { if (kind === 'consult' && new URLSearchParams(location.search).get('for') === 'visa') setVisa(true); }, [kind]);
   const submit = (e) => {
     e.preventDefault(); const v = Object.fromEntries(new FormData(e.target));
-    const m = expo ? `Hi Avail, please reserve my free spot at the Avail Education Expo 2027.\nName: ${v.name}\nEmail: ${v.email}\nLevel: ${v.level}\nCountry: ${v.country}`
+    const m = expo ? `Hi Avail, please reserve my free spot at the Avail Education Fair 2027.\nName: ${v.name}\nEmail: ${v.email}\nLevel: ${v.level}\nCountry: ${v.country}`
       : ielts ? `Hi Avail, I want to register for a test.\nName: ${v.name}\nTest: ${v.test}\nWhen: ${v.when}` : visa ? `Hi Avail, I'd like a visa consultation.\nName: ${v.name}\nWhere: ${v.where}\nI need help with: ${v.topic}\nCountry: ${v.country}` : `Hi Avail, I'd like a free consultation.\nName: ${v.name}\nWhere: ${v.where}\nCountry: ${v.country}\nLevel: ${v.level}`;
     track('generate_lead', { form: visa ? 'visa' : kind }); setDone({ name: v.name.split(' ')[0], href: wa(m, expo ? WA_EXPO : undefined) });
   };

@@ -3,7 +3,7 @@ import { COUNTRIES, MORE } from '@/lib/countries';
 import { meta, crumbs } from '@/lib/site';
 import Link from 'next/link';
 import { Stamp } from '@/components/art';
-export const metadata = meta({ title: 'Study Abroad Destinations from Nigeria | Any Country | Avail', description: 'Study in the UK, Canada, Germany, Ireland, Australia, Poland and more. Compare intakes and schools, then apply to any country with a Lagos agency.', path: '/countries/' });
+export const metadata = meta({ title: 'Best Countries to Study Abroad from Nigeria | Avail', description: 'Study in the UK, Canada, Germany, Ireland, Australia, Poland and more. Compare intakes and schools, then apply to any country with a Lagos agency.', path: '/countries/' });
 export default () => <><Ld data={crumbs([['Home', '/'], ['Destinations', '/countries/']])} />
   <Hero crumb={[['Destinations']]} h1="Study abroad destinations for Nigerian students" art={[["plane", "LONDON"], ["plane", "TORONTO"], ["plane", "BERLIN"]]} lead="We process applications to any country. Start with the ones our students ask for most, and compare intakes before you decide."><Link className="btn" href="/eligibility/">Check my chances</Link></Hero>
   <section style={{ paddingTop: 20 }}><div className="wrap dests">{COUNTRIES.map((c, i) => <Dest key={c.slug} c={c} i={i} />)}</div></section>

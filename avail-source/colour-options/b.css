@@ -1,0 +1,2 @@
+:root{--bg:#392A52;--panel:#41305D;--deep:#463365;--purple:#54367A;--lift:#B98AE6;--yellow:#FFC640;--ink:#F1EAF8;--soft:#D2C6E0;--paper:#E2D6EE;--line:#5F4C7C;--g1:#553577;--g2:#432d62;--g3:#5a3880;--g4:#46306a;--rim:#4b3868;--rim2:#6d5591}
+.unis{background:var(--panel);color:var(--soft)}.trust b{color:var(--ink)}.unis img{filter:grayscale(1) invert(1) brightness(1.05);mix-blend-mode:screen;opacity:.85}

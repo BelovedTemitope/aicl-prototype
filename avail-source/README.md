@@ -11,7 +11,7 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 - `lib/checker.js` eligibility rules (needs counsellor sign-off)
 - `lib/costs.js` cost figures, rates and the date they were checked
 - `lib/site.js` phone numbers, offices, WhatsApp
-- `public/img` photos. People in them are AI-generated placeholders.
+- `public/img` photos: free Pexels stock plus a few generated ones (hero-student, family, fair, graduate). Swap a file, keep its name.
 
 ## Rules
 - `/expo-2027/` is an ad landing page. Do not add wording about government documents or permits there: Google disapproved an earlier ad for it.
@@ -29,14 +29,14 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 | `/study-abroad-agency-lagos/` | study abroad agency in Lagos, education consultants in Lagos |
 | `.../ikeja/` | study abroad agency in Ikeja, visa agent Ikeja, IELTS registration in Ikeja |
 | `.../alapere-ketu/` | study abroad agency in Alapere, study abroad agent Ketu |
-| `/expo-2027/` | study abroad fair in Lagos, Avail Education Expo |
+| `/expo-2027/` | study abroad fair in Lagos, Avail Education Fair |
 | `/exams/ielts/` | IELTS registration in Lagos, IELTS exam fee |
 | `/eligibility/` | study abroad with HND, third class |
 | `/study-cost/` | cost of studying in UK in naira |
 
 ## Added 22 Dec 2026 (second round)
 - `components/art.jsx` stamps, route map, checklist card, testimonials. `components/play.jsx` WhatsApp bubble, guide tag, tearing ticket, danfo road, sticker suitcase, news slider, school board, document checklist.
-- `lib/services.js` one page per service. `lib/news.js` news and guides (placeholder bodies and photos).
+- `lib/services.js` services. `lib/news.js` news and guides.
 - `/success-stories/` now forwards to the testimonials on the home page.
 - The home page shows no naira totals on purpose. The cost tool shows a total only after "Show my budget".
 
@@ -46,3 +46,12 @@ Next.js (React) site, exported as static files. Animations use Motion and Lenis.
 - `/contact-us/?for=visa` switches the form to a visa consultation.
 - The USA was removed from the whole site at Temitope's request. New logo in `public/img/logo-full.svg`..
 - At launch, redirect `/countries/usa/`, `/services/pastoral-care/` and `/services/family-and-visit-visas/` if they were ever live.
+
+
+## Added 23 Dec 2026 (fourth round, replaces the service structure above)
+- Four service groups: Study, Visit, Work, Relocate. One page per group (`/services/study/` and so on) with a section per service. Page copy is in `PAGES` in `lib/services.js`. Dependent visa removed.
+- If the earlier one-page-per-service URLs were ever used, redirect `/services/student-visa/` to `/services/study/#student-visa`, and so on.
+- The 20 February event is called the Avail Education Fair 2027. Its address stays `/expo-2027/`.
+- Articles use `['h', heading]`, `['l', [list]]` and `['a', text, link, label]` blocks. Each ends with how Avail helps and a button.
+- `Deco` in `components/art.jsx` draws the logo doodles in two opposite corners. Alternate `side="r"` and `side="g"` down a page. Icons are in `public/img/d`.
+- `colour-options/` holds five alternative colour schemes, not used on the site.

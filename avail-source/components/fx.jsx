@@ -23,7 +23,7 @@ export function Motion() {
   return null;
 }
 
-const NAV = [['Services', '/services/'], ['Destinations', '/countries/'], ['Tests', '/exams/'], ['News', '/news/'], ['Expo 2027', '/expo-2027/'], ['About', '/about-avail-international-consult/']];
+const NAV = [['Services', '/services/'], ['Destinations', '/countries/'], ['Tests', '/exams/'], ['News', '/news/'], ['Education Fair', '/expo-2027/'], ['About', '/about-avail-international-consult/']];
 const TOOLS = [['Eligibility checker', '/eligibility/', 'See your likely study routes'], ['Study cost estimator', '/study-cost/', 'Plan tuition and living costs'], ['Document checklist', '/document-checklist/', 'Track what you still need']];
 function ToolsMenu({ path }) {
   const [on, setOn] = useState(false); const box = useRef(null);
@@ -101,7 +101,7 @@ export function Countdown() {
   const v = [[Math.floor(n / 864e5), 'days'], [Math.floor(n / 36e5) % 24, 'hours'], [Math.floor(n / 6e4) % 60, 'minutes'], [Math.floor(n / 1e3) % 60, 'seconds']];
   return <div className="flip" role="timer" aria-label={`${v[0][0]} days to go`}>{v.map(([x, t]) => <span key={t} aria-hidden="true"><b key={x}>{String(x).padStart(2, '0')}</b><small>{t}</small></span>)}</div>;
 }
-// Services in three tabs that match the logo. A plane moves to the tab you pick; the photo fades into the list.
+// Services in four tabs. A plane moves to the tab you pick; the photo fades into the list.
 export function Services({ items, groups }) {
   const [g, setG] = useState(0), [on, setOn] = useState({}); const tabs = useRef([]), box = useRef(null), tx = useRef(null); const still = useReducedMotion(); const [seen, setSeen] = useState(false), [stop, setStop] = useState(false);
   // Phones: the tabs move on their own while on screen. A tap or sideways swipe stops them; scrolling past does not.
@@ -113,7 +113,7 @@ export function Services({ items, groups }) {
   const list = groups.map(([id]) => items.filter((x) => x.group === id)), cur = list[g][on[g] || 0];
   return <div className="svt" ref={box} onTouchStart={(e) => { tx.current = [e.touches[0].clientX, e.touches[0].clientY]; }} onTouchEnd={swipe}>
     <div className="svtabs" role="tablist" aria-label="Services" onKeyDown={key}>{groups.map(([id, t], i) => <button key={id} id={'tab-' + id} role="tab" aria-selected={i === g} aria-controls={'panel-' + id} tabIndex={i === g ? 0 : -1} ref={(el) => { tabs.current[i] = el; }} onClick={() => { setG(i); track('service_tab', { tab: id }); }}>{t}{i === g && <motion.i layoutId="svtab" transition={still ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 24 }}><svg viewBox="-20 -10 32 20" aria-hidden="true"><path d="M10 0L-6-2L-10-8L-12.500-8L-10.500-1.500L-14-.8L-16-3.500L-17.500-3.500L-16.300 0L-17.500 3.500L-16 3.500L-14 .8L-10.500 1.500L-12.500 8L-10 8L-6 2Z" fill="currentColor" /></svg></motion.i>}</button>)}</div>
-    <div className="svbody"><div className="svpic" aria-hidden="true">{items.map((x) => <img key={x.slug} src={asset(`/img/${x.img}.webp`)} alt="" loading="lazy" data-n={x.img} className={x === cur ? 'on' : ''} />)}</div><em className="sample">Sample photo</em>
+    <div className="svbody"><div className="svpic" aria-hidden="true">{items.map((x) => <img key={x.slug} src={asset(`/img/${x.img}.webp`)} alt="" loading="lazy" data-n={x.img} className={x === cur ? 'on' : ''} />)}</div>
       <div className="svlists">{groups.map(([id, , line], i) => <div key={id} className="svlist" role="tabpanel" id={'panel-' + id} aria-labelledby={'tab-' + id} hidden={i !== g}><p>{line}</p><ul>{list[i].map((x, k) => <li key={x.slug}><Link href={x.href} onMouseEnter={() => setOn({ ...on, [i]: k })} onFocus={() => setOn({ ...on, [i]: k })} className={k === (on[i] || 0) ? 'on' : ''}><span><b>{x.name}</b><small>{x.line}</small></span><i>Learn more</i></Link></li>)}</ul></div>)}</div></div>
     <div className="svask"><p><b>Not sure which visa fits?</b> Tell us your plans and we will point you to the right one.</p><Link className="btn" href="/contact-us/?for=visa#book">Book a visa consultation</Link></div>
   </div>;

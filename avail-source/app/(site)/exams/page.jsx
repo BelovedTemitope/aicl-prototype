@@ -3,7 +3,7 @@ import { Hero, Closing } from '@/components/ui';
 import { LeadForm } from '@/components/tools';
 import { Stamped } from '@/components/art';
 import { meta } from '@/lib/site';
-export const metadata = meta({ title: 'IELTS, PTE, Duolingo, TOEFL & SAT Registration in Lagos | Avail', description: 'Register for IELTS, PTE, Duolingo, TOEFL, SAT, GRE, GMAT or ACT in Lagos and join a four-week tutorial at Avail in Ikeja. See registration and tutorial fees.', path: '/exams/' });
+export const metadata = meta({ title: 'PTE, TOEFL, SAT and GRE Registration in Lagos | Avail', description: 'PTE exam, Duolingo, TOEFL, SAT, GRE and GMAT registration in Lagos, with four-week tutorials at Avail in Ikeja. See current registration and tutorial fees.', path: '/exams/' });
 // Source: Avail "tests and tutorials" sheet, Dec 2026. Blank = not listed on the sheet.
 const T = [['IELTS', '₦330,000', '₦100,000'], ['TOEFL', '₦300,000', '₦100,000'], ['GRE', '₦330,000', 'Ask us'], ['GMAT', '₦420,000', '₦180,000'], ['SAT', '₦200,000', '₦150,000'], ['ACT', '₦70,000', 'Ask us'], ['PTE', 'Ask us', '₦100,000'], ['Duolingo', 'Ask us', 'Ask us']];
 export default () => <><Hero crumb={[['Tests']]} art={[['ear', 'IELTS'], ['pen', 'TOEFL'], ['book', 'SAT']]} h1="English and admission test registration in Lagos" lead="Register for your test with us and prepare for it in the same place. Tutorials run as four-week modules, with online practice tests."><Link className="btn" href="#book">Ask about dates</Link><Link className="btn line" href="/exams/ielts/">IELTS in detail</Link></Hero>
